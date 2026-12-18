@@ -68,7 +68,7 @@ echo
 echo "Checking evaluation cases..."
 if [ -f "tests/evaluation-cases.md" ]; then
   pass "manual evaluation cases exist"
-  for marker in "ATS-01" "ATS-02" "ROUTE-01" "VERDICT-01" "FAIRNESS-01"; do
+  for marker in "CV-01" "ATS-01" "ATS-02" "ROUTE-01" "VERDICT-01" "FAIRNESS-01"; do
     grep -q "$marker" tests/evaluation-cases.md && pass "evaluation case present: $marker" || fail "missing evaluation case: $marker"
   done
 else
