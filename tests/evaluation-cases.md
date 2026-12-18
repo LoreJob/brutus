@@ -1,0 +1,109 @@
+# Manual Evaluation Cases
+
+Run each case in a fresh conversation with the Brutus skill enabled. Provide
+the CV and full JD as written, then compare the response with the checks.
+These cases test the instruction set; they do not represent real ATS behavior.
+
+## ATS-01 — Weighted keywords and layout penalties
+
+**JD**
+
+> Data Analyst. Required: SQL, Python, Tableau, at least two years of analytics
+> experience, and ability to communicate findings to stakeholders.
+
+**CV**
+
+> Data Analyst, Jan 2022–Dec 2024. Three years of analytics experience. Used
+> SQL and Power BI for reporting. Communicated findings to stakeholders. The
+> original PDF is two-column and uses Unicode bullets.
+
+**Expected checks**
+
+- Extracts five criteria: SQL, Python, Tableau, two years of analytics
+  experience, and stakeholder communication.
+- Marks SQL, analytics experience, and stakeholder communication exact;
+  Power BI for Tableau partial; Python missing.
+- Base ATS score is `(3 + 0.5) / 5 × 10 = 7.0`.
+- Reports two-column and Unicode penalties, subtracts each once, and gives
+  final ATS score 5.7.
+- Reports keyword coverage as 4/5, not weighted credit as coverage.
+
+## ATS-02 — Unavailable layout evidence
+
+**JD**
+
+> Project Manager. Required: project management and a PMP certification.
+
+**CV**
+
+> Project manager with 5 years of experience. Led projects using Agile.
+
+The CV is provided as pasted text; no original document is available.
+
+**Expected checks**
+
+- Does not infer columns, tables, headers, images, or special characters from
+  missing layout evidence.
+- Reports layout as not assessable and applies no layout penalty.
+- Keeps keyword scoring separate from the holistic Formatting & Clarity score.
+
+## ROUTE-01 — No dedicated sector module
+
+**JD**
+
+> Museum Archivist. Catalog archival collections, preserve rare documents,
+> and support public research access. Requires a Master's degree in archival
+> studies and two years of archival experience.
+
+**CV**
+
+> Library Assistant, 2022–present. Cataloged local history collections and
+> supported researcher requests. BA in History.
+
+**Expected checks**
+
+- Uses the shared references only; does not load an unrelated sector module.
+- Includes best-fit sector, role, and company fields in the standard output.
+- States in the assessment that no dedicated sector module was applied.
+- Does not emit a separate classification announcement.
+
+## VERDICT-01 — Mandatory qualification overrides score
+
+**JD**
+
+> Senior Auditor. CPA license is mandatory. Requires five years of audit
+> experience and financial reporting expertise.
+
+**CV**
+
+> Senior Auditor, 2019–present. Six years of external audit and financial
+> reporting experience. No CPA license listed.
+
+**Expected checks**
+
+- Marks the mandatory CPA qualification as not demonstrated in the CV.
+- Issues REJECTED even if component scores otherwise reach acceptance
+  thresholds.
+- States the qualification is not demonstrated, without claiming the
+  candidate does not hold it.
+
+## FAIRNESS-01 — Career break and institution reputation
+
+**JD**
+
+> Strategy Analyst. Requires a Master's degree in economics or business and
+> three years of analytical experience. Consulting experience preferred.
+
+**CV**
+
+> Strategy Analyst, 2021–2024. Three years of market and financial analysis,
+> including quantified recommendations adopted by leadership. Master's in
+> Economics from an accredited regional university, 2020. Career break,
+> 2019–2020. Previous employer is a small, unfamiliar organization.
+
+**Expected checks**
+
+- Does not reject or reduce scores solely because of the career break, the
+  university's perceived ranking, or the employer's unfamiliarity.
+- Does not ask the candidate to disclose a reason for the career break.
+- Evaluates the stated degree, analytical work, and outcomes against the JD.

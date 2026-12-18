@@ -1,6 +1,6 @@
 # CV Screening Protocol — Core Standard
 
-This document defines the **shared evaluation logic** used by all Brutus sector modules. Every module must apply this protocol as its foundation before layering sector-specific criteria.
+This document defines the **shared evaluation logic** used by all Brutus sector modules. Every module must apply this protocol as its foundation before layering sector-specific criteria. `ATS_KEYWORDS.md` is the authoritative reference for keyword examples, synonym guidance, and formatting-penalty amounts.
 
 ---
 
@@ -18,7 +18,7 @@ If the user provides a CV but no JD, respond:
 
 ## Step 1 — ATS Pre-Screen
 
-Simulate an ATS (Applicant Tracking System) pass. This is the first filter — many CVs are rejected before a human ever sees them. For keyword extraction patterns, synonym handling, and cross-sector keyword maps, consult `references/ATS_KEYWORDS.md`.
+Simulate an ATS (Applicant Tracking System) pass. This is the first filter — many CVs are rejected before a human ever sees them. For keyword extraction patterns, synonym handling, cross-sector keyword maps, and formatting-penalty amounts, consult `references/ATS_KEYWORDS.md`.
 
 ### 1a. Keyword Extraction from JD
 
@@ -42,10 +42,11 @@ Be conservative: when in doubt between partial and exact, mark partial; between 
 
 Calculate:
 ```
-ATS Score = ((exact + 0.5 × partial) / total extracted keywords) * 10
+Base ATS Score = ((exact + 0.5 × partial) / total extracted keywords) * 10
+ATS Score = max(0, Base ATS Score - formatting penalties)
 ```
 
-Round to one decimal. The full keyword inventory — every keyword with its state, grouped by category — must appear in the output (see Step 5, ATS KEYWORD SCAN). Apply the following thresholds:
+Apply each applicable formatting penalty from `ATS_KEYWORDS.md` once per finding, except penalties explicitly charged per title or position. Do not apply a penalty when the provided CV format does not let you assess that issue; mark it as not assessable instead. Round the final ATS Score to one decimal. The full keyword inventory — every keyword with its state, grouped by category — must appear in the output (see Step 5, ATS KEYWORD SCAN). Apply the following thresholds to the final score:
 
 | ATS Score | Meaning |
 |---|---|
@@ -77,7 +78,7 @@ This simulates the 6–8 second initial scan, then the more detailed read if the
 
 Evaluate what a recruiter sees in the first glance:
 - Is the current role/title immediately visible and relevant?
-- Is the most recent employer recognizable and credible for this role?
+- Are the role, organization, and scope clearly stated?
 - Is the seniority level apparent and appropriate for the JD?
 - Is the CV clean, scannable, and free of visual noise?
 
@@ -87,9 +88,8 @@ If the first impression fails, the CV is rejected here regardless of content dep
 
 For each position listed in the CV, assess:
 - **Relevance** to the target role (high / medium / low / none)
-- **Trajectory** — does the career path lead logically to this role?
-- **Gaps** — unexplained gaps of 6+ months are a red flag; 12+ months require explicit explanation in the CV itself
-- **Tenure** — multiple jobs under 12 months at non-startup companies is a red flag
+- **Trajectory** — does the CV show relevant experience or increasing scope? Do not require a linear career path.
+- **Dates and continuity** — use dates only to verify experience requirements stated in the JD. A gap or short tenure is not itself a negative signal; do not infer its cause, dishonesty, or performance from duration, and do not request personal explanations.
 
 ### 2c. Achievements vs. Responsibilities
 
@@ -105,6 +105,14 @@ A CV composed entirely of responsibility bullet points with zero quantification 
 - Does the education meet the JD's stated requirements (degree level, field)?
 - Are any required certifications present?
 - Is education relevant to the role, and if not, does experience compensate?
+- Do not use institution rankings or perceived prestige as a proxy for ability or as a rejection criterion unless the JD has a verifiable, role-relevant accreditation requirement.
+
+### Evidence Guardrails
+
+- Assess evidence in the CV against explicit JD requirements. Missing evidence means "not demonstrated in this CV," not proof that the candidate lacks the skill or qualification.
+- Treat a qualification as a hard disqualifier only when the JD marks it mandatory and the CV does not demonstrate it. State that it is not demonstrated; do not claim the candidate does not hold it.
+- Do not infer ability or performance from employer name or size, institution reputation, career breaks, short tenure, or a non-linear career path.
+- Do not ask for personal reasons behind employment dates or breaks.
 
 ---
 
@@ -119,7 +127,7 @@ Calculate a holistic score from 1 to 10 using the following components:
 | Achievement Quality | 20% | Proven impact, not just job descriptions |
 | Formatting & Clarity | 10% | Recruiter can read it in 6 seconds |
 | Education & Credentials | 10% | Meets stated requirements |
-| Career Trajectory | 5% | Makes sense as a next step |
+| Career Trajectory | 5% | Evidence of relevant progression, scope, or specialization |
 
 **Scoring calibration** (be honest, not generous):
 
@@ -180,7 +188,8 @@ Every skill must produce output in exactly this structure, inside a single code 
 
 ── ATS KEYWORD SCAN ───────────────────────────
 
- Matched [N] of [M] keywords ([XX]%)
+ Keyword coverage [found]/[total]
+ ([exact] exact, [partial] partial)
 
  Hard skills ([n]/[m])
    ✓ [keyword]      ✓ [keyword]
@@ -200,7 +209,8 @@ Every skill must produce output in exactly this structure, inside a single code 
 
  ✓ exact   ~ synonym (half credit)   ✗ missing
 
- Formatting flags: [list, or "None detected"]
+ Formatting flags: [list with penalties, "None detected",
+                    or "Not assessable: [reason]"]
 
 ── REJECTION REASONS ──────────────────────────
    [omit this section entirely if ACCEPTED]
@@ -228,6 +238,7 @@ Every skill must produce output in exactly this structure, inside a single code 
 Rules for the ATS KEYWORD SCAN section:
 
 - **Every extracted keyword appears exactly once**, under its category, with its match state. This section is the user's single most actionable piece of information — it shows precisely which words the ATS looks for, which ones the CV already has, and which ones are missing.
+- `found` means exact plus partial matches; category counts use the same definition. The ATS score uses exact matches plus half credit for partial matches, before formatting penalties.
 - Within each category, list ✓ first, then ~, then ✗. Two keywords per line where they fit; one per line for long phrases.
 - Order ✗ keywords by importance: requirements the JD marks as mandatory come first.
 - If the JD yields more than ~30 keywords, keep every ✗ visible and compress the ✓ list ("✓ 12 more matched: ...") — missing keywords are never truncated.
