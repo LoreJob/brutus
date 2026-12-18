@@ -6,8 +6,8 @@ These cases test the instruction set; they do not represent real ATS behavior.
 
 ## UPDATE-01 — Update only the installed Brutus source
 
-Invoke `/brutus-update` for a Skills CLI install and for supported Copilot or
-Claude Code plugin installs.
+Invoke `/brutus-update` for a Skills CLI install and for supported Copilot,
+Claude Code, and Codex plugin installs.
 
 **Expected checks**
 

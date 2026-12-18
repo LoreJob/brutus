@@ -53,6 +53,15 @@ marketplace, run:
 claude plugin update brutus@brutus
 ```
 
+### Codex plugin installation
+
+If Brutus is installed from this repository's Codex marketplace, refresh the
+marketplace and its plugin files with:
+
+```bash
+codex plugin marketplace upgrade brutus
+```
+
 ### Other client-native installations
 
 Use that client's documented plugin or skill updater only if it can target

@@ -38,16 +38,19 @@ grep -Fq "npx skills add LoreJob/brutus --skill '*'" README.md && pass "portable
 [ -f "plugins/README.md" ] && pass "plugin integration catalog exists" || fail "missing plugins/README.md"
 [ -f "plugins/copilot/README.md" ] && pass "Copilot plugin guide exists" || fail "missing plugins/copilot/README.md"
 [ -f "plugins/claude/README.md" ] && pass "Claude plugin guide exists" || fail "missing plugins/claude/README.md"
+[ -f "plugins/codex/README.md" ] && pass "Codex plugin guide exists" || fail "missing plugins/codex/README.md"
 [ -f "PLUGINS.md" ] && fail "obsolete root plugin guide remains" || pass "plugin guide organized under plugins/"
 [ -f docs/assets/brutus.svg ] && pass "Brutus logo exists" || fail "missing docs/assets/brutus.svg"
 
 echo
 echo "Checking plugin manifests..."
-for f in "plugin.json" ".github/plugin/marketplace.json" ".claude-plugin/plugin.json" ".claude-plugin/marketplace.json"; do
+for f in "plugin.json" ".github/plugin/marketplace.json" ".agents/plugins/marketplace.json" ".claude-plugin/plugin.json" ".claude-plugin/marketplace.json"; do
   [ -f "$f" ] && pass "$f exists" || fail "missing $f"
 done
 grep -q 'agent-plugins.org/schemas/1.0.0/plugin.schema.json' plugin.json && pass "Agent Plugins schema declared" || fail "root plugin.json must declare Agent Plugins 1.0 schema"
 grep -q '"source": "./"' .github/plugin/marketplace.json && pass "Copilot marketplace points to repository plugin" || fail "Copilot marketplace must point to plugin root"
+grep -q '"source": "url"' .agents/plugins/marketplace.json && pass "Codex marketplace uses remote plugin source" || fail "Codex marketplace must use a remote plugin source"
+grep -q 'https://github.com/LoreJob/brutus' .agents/plugins/marketplace.json && pass "Codex marketplace points to Brutus repository" || fail "Codex marketplace must point to Brutus repository"
 
 echo
 echo "Checking core references..."

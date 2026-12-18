@@ -30,7 +30,7 @@ skills/brutus/
 
 Sector modules are **reference files, not standalone skills**: they have no YAML frontmatter and are loaded by the router on demand.
 
-The root `plugin.json` and `.github/plugin/marketplace.json` expose the shared skills as an Agent Plugin for Copilot-compatible clients. `.claude-plugin/` provides Claude Code marketplace metadata. Keep all plugin manifests pointed at the same `skills/` tree.
+The root `plugin.json` exposes the shared skills as a portable Agent Plugin for Copilot and Codex. Their marketplace catalogs live in `.github/plugin/` and `.agents/plugins/`; `.claude-plugin/` provides Claude Code metadata. Keep all integrations pointed at the same `skills/` tree.
 
 ---
 
