@@ -114,10 +114,10 @@ Works in **English, Italiano, Español, Français, Português, Русский, �
 Brutus uses the open [Agent Skills](https://agentskills.io) format. Install it in compatible CLI and coding-agent apps with the Skills CLI (Node.js 22.20 or newer):
 
 ```bash
-npx skills add LoreJob/brutus --skill brutus
+npx skills add LoreJob/brutus --skill brutus brutus-update brutus-exit
 ```
 
-Choose one or more apps when prompted. Add `-g` for a user-wide install or `--all` for all agents supported by the installer. This installs Brutus, not the apps or models.
+Choose one or more apps when prompted. Add `-g` for a user-wide install or `--all` for all agents supported by the installer. This installs Brutus and its update/exit commands, not the apps or models.
 
 Supported apps include Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, OpenCode, Cursor, and [many others](https://github.com/vercel-labs/skills/blob/main/docs/agents.md#supported-agents). **Not every AI app supports Agent Skills.** The app must support the format; model choice alone is not enough. Features such as file uploads vary by app.
 
@@ -136,6 +136,8 @@ For apps with built-in skill import, follow their instructions. Claude.ai and Cl
 Local paths work only if the selected terminal client can access and extract text from the PDF. If it cannot, upload the file or paste the CV text instead.
 
 To stop Brutus at any point, say **`exit Brutus`**, **`stop Brutus`**, or **`esci da Brutus`**. This stops the current screening; it does not uninstall Brutus or delete messages/files from chat history.
+
+With the command skills installed, use **`/brutus-update`** to update Brutus and **`/brutus-exit`** to stop. Some plugin installations namespace commands, for example `/<plugin>:brutus-update`; slash-command support varies by client.
 
 Every verdict includes the full **ATS keyword scan**: every keyword extracted from the job description, grouped by category, each marked ✓ present / ~ synonym / ✗ missing — so you see exactly which words are filtering you out.
 

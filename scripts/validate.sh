@@ -35,6 +35,7 @@ echo
 echo "Checking Brutus distribution..."
 grep -q 'Brutus' README.md && pass "README identifies product as Brutus" || fail "README must identify product as Brutus"
 grep -q 'npx skills add LoreJob/brutus --skill brutus' README.md && pass "portable Agent Skills install documented" || fail "README missing portable Agent Skills install command"
+grep -q 'brutus-update brutus-exit' README.md && pass "update and exit skills included in install docs" || fail "README install must include update and exit skills"
 [ -f docs/assets/brutus.svg ] && pass "Brutus logo exists" || fail "missing docs/assets/brutus.svg"
 
 echo
@@ -45,6 +46,18 @@ done
 
 for marker in "VERDICT" "ATS SCORE" "OVERALL CV SCORE" "ATS KEYWORD SCAN" "SCORE BREAKDOWN"; do
   grep -q "$marker" "$REFS/SCREENING_PROTOCOL.md" && pass "protocol defines output marker: $marker" || fail "protocol missing output marker: $marker"
+done
+
+echo
+echo "Checking command skills..."
+for name in brutus-update brutus-exit; do
+  f="skills/$name/SKILL.md"
+  if [ -f "$f" ]; then
+    pass "$f exists"
+    grep -q "^name: $name$" "$f" && pass "$name name matches directory" || fail "$name frontmatter name must match directory"
+  else
+    fail "missing $f"
+  fi
 done
 
 echo
@@ -68,7 +81,7 @@ echo
 echo "Checking evaluation cases..."
 if [ -f "tests/evaluation-cases.md" ]; then
   pass "manual evaluation cases exist"
-  for marker in "EXIT-01" "CV-01" "ATS-01" "ATS-02" "ROUTE-01" "VERDICT-01" "FAIRNESS-01"; do
+  for marker in "UPDATE-01" "EXIT-01" "CV-01" "ATS-01" "ATS-02" "ROUTE-01" "VERDICT-01" "FAIRNESS-01"; do
     grep -q "$marker" tests/evaluation-cases.md && pass "evaluation case present: $marker" || fail "missing evaluation case: $marker"
   done
 else
