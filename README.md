@@ -114,20 +114,20 @@ Works in **English, Italiano, Español, Français, Português, Русский, �
 Brutus uses the open [Agent Skills](https://agentskills.io) format. Install it in compatible CLI and coding-agent apps with the Skills CLI (Node.js 22.20 or newer):
 
 ```bash
-npx skills add LoreJob/brutus --skill cv-screener
+npx skills add LoreJob/brutus --skill brutus
 ```
 
 Choose one or more apps when prompted. Add `-g` for a user-wide install or `--all` for all agents supported by the installer. This installs Brutus, not the apps or models.
 
 Supported apps include Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, OpenCode, Cursor, and [many others](https://github.com/vercel-labs/skills/blob/main/docs/agents.md#supported-agents). **Not every AI app supports Agent Skills.** The app must support the format; model choice alone is not enough. Features such as file uploads vary by app.
 
-For apps with built-in skill import, follow their instructions. Claude.ai and Claude Desktop also accept **`cv-screener.zip`** from the [latest release](https://github.com/LoreJob/brutus/releases/latest) under **Settings → Capabilities → Skills**.
+For apps with built-in skill import, follow their instructions. Claude.ai and Claude Desktop also accept the Brutus archive from the [latest release](https://github.com/LoreJob/brutus/releases/latest) under **Settings → Capabilities → Skills**.
 
 ---
 
 ## How to Use
 
-1. Type **`Brutus`** or **`screener`** in the chat (or ask "is my CV good enough for this role?" — in any supported language)
+1. Type **`Brutus`** in the chat (or ask "is my CV good enough for this role?" — in any supported language)
 2. Upload or paste your **CV**
 3. Upload or paste the **full job description** — a job title alone is not accepted
 4. The skill identifies the sector from the JD, loads the matching evaluation module, and delivers the verdict
@@ -165,7 +165,7 @@ Every run still requires both a CV and the full job description. Brutus does not
 
 Roles outside these sectors are still screened using the core protocol alone, with a note that sector calibration was not applied.
 
-All modules share the evaluation framework in [SCREENING_PROTOCOL.md](skills/cv-screener/references/SCREENING_PROTOCOL.md): same scoring methodology, same ATS logic, comparable verdicts — a 7/10 in consulting means the same rigor as a 7/10 in finance.
+All modules share the evaluation framework in [SCREENING_PROTOCOL.md](skills/brutus/references/SCREENING_PROTOCOL.md): same scoring methodology, same ATS logic, comparable verdicts — a 7/10 in consulting means the same rigor as a 7/10 in finance.
 
 ---
 

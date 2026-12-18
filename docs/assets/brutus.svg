@@ -3,6 +3,23 @@
     <path d="M64 272h224v16H64z"/>
     <path d="M304 64h96v16h16v16h16v144h-16v16h-96v-16h-16V80h16z"/>
   </g>
+  <g fill="#b63d2b">
+    <path d="M304 64V48h16V32h16V16h16v32h16V16h16V0h16v32h16V16h16v32h16v16z"/>
+    <path d="M448 96h16V80h16v32h16v32h-16v16h-16v-32h-16z"/>
+    <path d="M448 176h16v-16h16v32h16v32h-16v16h-16v-32h-16z"/>
+    <path d="M320 256h16v16h-16zM368 256h16v16h-16zM416 256h16v16h-16z"/>
+  </g>
+  <g fill="#f28a2e">
+    <path d="M320 64V48h16V32h16v32zM368 64V32h16V16h16v48zM400 64V48h16V32h16v32z"/>
+    <path d="M448 128h16v-16h16v16h16v16h-16v16h-16v-16h-16z"/>
+    <path d="M448 208h16v-16h16v16h16v16h-16v16h-16v-16h-16z"/>
+    <path d="M336 256h16v16h-16zM384 256h16v16h-16z"/>
+  </g>
+  <g fill="#ffd34e">
+    <path d="M336 64V48h16v16zM384 64V32h16v32zM416 64V48h16v16z"/>
+    <path d="M464 144v-16h16v16zM464 224v-16h16v16z"/>
+    <path d="M352 256h16v16h-16zM400 256h16v16h-16z"/>
+  </g>
   <g fill="#fff0c8">
     <path d="M320 80h64v16h-16v16h16v16h-16v16h16v16h-16v16h16v16h-16v16h16v16h-16v16h-48v-16h-16V96h16z"/>
     <path d="M416 96h16v16h16v128h-16v16h-64v-16h16v-16h-16v-16h16v-16h-16v-16h16v-16h-16v-16h16v-16h-16v-16h16v-16h32z"/>
@@ -49,5 +66,17 @@
   <g fill="#282326">
     <path d="M96 240h32v16H96zM192 240h32v16h-32z"/>
     <path d="M320 64h64v8h-64zM416 88h16v8h-16z"/>
+  </g>
+  <g fill="#282326">
+    <path d="M272 144h32v16h-32zM288 112h16v32h-16z"/>
+  </g>
+  <g fill="#c47b3d">
+    <path d="M272 144h16v16h-16zM288 128h16v16h-16z"/>
+  </g>
+  <g fill="#f28a2e">
+    <path d="M272 112h16V96h16v16h16v16h-16v16h-16v-16h-16z"/>
+  </g>
+  <g fill="#ffd34e">
+    <path d="M288 112h16v16h-16zM304 120h8v8h-8z"/>
   </g>
 </svg>

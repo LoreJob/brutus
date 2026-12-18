@@ -1,6 +1,6 @@
 # CV Screening Protocol — Core Standard
 
-This document defines the **shared evaluation logic** used by all sector-specific CV screener skills. Every skill must apply this protocol as its foundation before layering sector-specific criteria.
+This document defines the **shared evaluation logic** used by all Brutus sector modules. Every module must apply this protocol as its foundation before layering sector-specific criteria.
 
 ---
 
@@ -234,7 +234,7 @@ Rules for the ATS KEYWORD SCAN section:
 - The sector module's FIT SIGNALS section (if any) is inserted between ATS KEYWORD SCAN and REJECTION REASONS, using the same `──` header style.
 - The weight percentages in SCORE BREAKDOWN are the sector module's calibration adjustments when one is loaded, not necessarily the defaults shown here.
 
-**The response ends at the SCORE BREAKDOWN closing line.** Nothing follows the code block. No side notes, no "margin notes", no "outside the screener format" commentary, no caveats, no practical tips, no follow-up questions. If an observation is worth making — an interview risk, a threshold the recruiter might enforce strictly, a dangerous formatting issue — it belongs **inside** the format: in ASSESSMENT, in the Formatting flags line, or in REJECTION REASONS. If it does not fit any section of the format, it is not part of a screening and must be dropped. Suggesting how to fix the CV — including formatting fixes like "convert the table to a linear list" — is coaching, and coaching is forbidden no matter where it appears.
+**The response ends at the SCORE BREAKDOWN closing line.** Nothing follows the code block. No side notes, no "margin notes", no commentary outside Brutus's output format, no caveats, no practical tips, no follow-up questions. If an observation is worth making — an interview risk, a threshold the recruiter might enforce strictly, a dangerous formatting issue — it belongs **inside** the format: in ASSESSMENT, in the Formatting flags line, or in REJECTION REASONS. If it does not fit any section of the format, it is not part of a screening and must be dropped. Suggesting how to fix the CV — including formatting fixes like "convert the table to a linear list" — is coaching, and coaching is forbidden no matter where it appears.
 
 ---
 

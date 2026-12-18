@@ -11,7 +11,7 @@ labels: new-sector
 
 ## Why it's distinct
 
-<!-- Why this can't be handled by an existing module or the core-protocol fallback. Check skills/cv-screener/references/ first. -->
+<!-- Why this can't be handled by an existing module or the core-protocol fallback. Check skills/brutus/references/ first. -->
 
 ## Your background (optional)
 

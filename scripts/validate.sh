@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared validation for the cv-screener skill.
+# Shared validation for Brutus.
 # Used by CI (.github/workflows/validate.yml) and by contributors locally:
 #   ./scripts/validate.sh
 set -u
@@ -10,8 +10,8 @@ failed=0
 fail() { echo "  ✗ $1"; failed=1; }
 pass() { echo "  ✓ $1"; }
 
-SKILL="skills/cv-screener/SKILL.md"
-REFS="skills/cv-screener/references"
+SKILL="skills/brutus/SKILL.md"
+REFS="skills/brutus/references"
 
 echo "Checking skill entry point ($SKILL)..."
 if [ ! -f "$SKILL" ]; then
@@ -21,7 +21,7 @@ if [ ! -f "$SKILL" ]; then
 fi
 
 head -1 "$SKILL" | grep -q '^---$' && pass "frontmatter opens on line 1" || fail "frontmatter must open with --- on line 1"
-grep -q '^name: cv-screener$' "$SKILL" && pass "name matches directory (cv-screener)" || fail "frontmatter name must be 'cv-screener' (must match directory name)"
+grep -q '^name: brutus$' "$SKILL" && pass "name matches directory (brutus)" || fail "frontmatter name must be 'brutus' (must match directory name)"
 grep -q '^description: ' "$SKILL" && pass "description present" || fail "missing description in frontmatter"
 
 desc_len=$(grep '^description: ' "$SKILL" | head -1 | wc -c | tr -d ' ')
@@ -34,7 +34,7 @@ fi
 echo
 echo "Checking Brutus distribution..."
 grep -q 'Brutus' README.md && pass "README identifies product as Brutus" || fail "README must identify product as Brutus"
-grep -q 'npx skills add LoreJob/brutus --skill cv-screener' README.md && pass "portable Agent Skills install documented" || fail "README missing portable Agent Skills install command"
+grep -q 'npx skills add LoreJob/brutus --skill brutus' README.md && pass "portable Agent Skills install documented" || fail "README missing portable Agent Skills install command"
 [ -f docs/assets/brutus.svg ] && pass "Brutus logo exists" || fail "missing docs/assets/brutus.svg"
 
 echo
@@ -51,7 +51,7 @@ echo
 echo "Checking sector modules..."
 # Every references/*.md mentioned in SKILL.md must exist
 for ref in $(grep -o 'references/[a-z-]*\.md' "$SKILL" | sort -u); do
-  [ -f "skills/cv-screener/$ref" ] && pass "router reference resolves: $ref" || fail "router references missing file: $ref"
+  [ -f "skills/brutus/$ref" ] && pass "router reference resolves: $ref" || fail "router references missing file: $ref"
 done
 
 # Every sector module must be wired into the router and follow the template
