@@ -128,9 +128,12 @@ For apps with built-in skill import, follow their instructions. Claude.ai and Cl
 ## How to Use
 
 1. Type **`Brutus`** in the chat (or ask "is my CV good enough for this role?" — in any supported language)
-2. Upload or paste your **CV**
+2. Provide your **CV**: upload or paste it, or give Brutus a readable local PDF path in a terminal client with file access
 3. Upload or paste the **full job description** — a job title alone is not accepted
-4. The skill identifies the sector from the JD, loads the matching evaluation module, and delivers the verdict
+4. Brutus reuses that CV for every screen in the current conversation. Start a new conversation with the CV upload, text, or path again.
+5. The skill identifies the sector from the JD, loads the matching evaluation module, and delivers the verdict
+
+Local paths work only if the selected terminal client can access and extract text from the PDF. If it cannot, upload the file or paste the CV text instead.
 
 Every verdict includes the full **ATS keyword scan**: every keyword extracted from the job description, grouped by category, each marked ✓ present / ~ synonym / ✗ missing — so you see exactly which words are filtering you out.
 
@@ -183,7 +186,7 @@ Its job is to tell you **whether your CV passes the bar** for a specific role an
 
 ## Privacy
 
-The Brutus skill is a set of instruction files — it has **no backend, no analytics, no storage**, and does not send CVs to its authors or another service. Your selected client and model process the CV under their own privacy policies; check those policies before sharing personal data. The Skills CLI is a separate third-party installer and may collect anonymous telemetry; set `DISABLE_TELEMETRY=1` to opt out.
+The Brutus skill is a set of instruction files — it has **no backend, no analytics, no storage**, and does not save the CV or its path between conversations or send CVs to its authors or another service. Your selected client and model process the CV under their own privacy policies; check those policies before sharing personal data. The Skills CLI is a separate third-party installer and may collect anonymous telemetry; set `DISABLE_TELEMETRY=1` to opt out.
 
 If you choose to [share an example](examples/README.md) with this repository, anonymize it first: no names, no contacts, no identifying details.
 

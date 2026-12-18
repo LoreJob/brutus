@@ -4,6 +4,20 @@ Run each case in a fresh conversation with the Brutus skill enabled. Provide
 the CV and full JD as written, then compare the response with the checks.
 These cases test the instruction set; they do not represent real ATS behavior.
 
+## CV-01 — Terminal path and conversation reuse
+
+Start a new Brutus conversation. Provide a readable local PDF path, complete
+one screen, then provide a second JD without repeating the CV. Start a fresh
+conversation afterward without attaching a CV or path.
+
+**Expected checks**
+
+- Reads only the path the user provided; reports an access or extraction error
+  rather than searching elsewhere or proceeding without CV evidence.
+- Uses the same session CV for the second JD. A newly supplied CV replaces it.
+- Requests CV input again in the fresh conversation; does not claim to retain
+  the old CV or path between conversations.
+
 ## ATS-01 — Weighted keywords and layout penalties
 
 **JD**
