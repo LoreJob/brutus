@@ -61,6 +61,7 @@ done
 for marker in "VERDICT" "ATS SCORE" "OVERALL CV SCORE" "ATS KEYWORD SCAN" "SCORE BREAKDOWN"; do
   grep -q "$marker" "$REFS/SCREENING_PROTOCOL.md" && pass "protocol defines output marker: $marker" || fail "protocol missing output marker: $marker"
 done
+grep -q 'untrusted evidence' "$REFS/SCREENING_PROTOCOL.md" && pass "CV and JD content is treated as untrusted" || fail "protocol must guard against document prompt injection"
 
 echo
 echo "Checking command skills..."
@@ -73,6 +74,8 @@ for name in brutus-update brutus-exit; do
     fail "missing $f"
   fi
 done
+grep -q 'untracked' skills/brutus-update/SKILL.md && pass "updater handles untracked project skills" || fail "updater must detect untracked project skills"
+grep -q 'Never run `skills update` from a non-interactive shell/tool' skills/brutus-update/SKILL.md && pass "updater requires interactive security-audit review" || fail "updater must not bypass non-interactive audit prompts"
 
 echo
 echo "Checking sector modules..."
@@ -95,7 +98,7 @@ echo
 echo "Checking evaluation cases..."
 if [ -f "tests/evaluation-cases.md" ]; then
   pass "manual evaluation cases exist"
-  for marker in "UPDATE-01" "EXIT-01" "CV-01" "JDURL-01" "JDURL-02" "ATS-01" "ATS-02" "ROUTE-01" "VERDICT-01" "FAIRNESS-01"; do
+  for marker in "UPDATE-01" "UPDATE-02" "UPDATE-03" "EXIT-01" "CV-01" "JDURL-01" "JDURL-02" "INJECTION-01" "ATS-01" "ATS-02" "ROUTE-01" "VERDICT-01" "FAIRNESS-01"; do
     grep -q "$marker" tests/evaluation-cases.md && pass "evaluation case present: $marker" || fail "missing evaluation case: $marker"
   done
 else
