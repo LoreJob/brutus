@@ -125,7 +125,7 @@ For apps with built-in skill import, follow their instructions. Claude.ai and Cl
 
 ### Native plugin installs
 
-The same skills are also packaged as native plugins for Copilot CLI and Claude Code:
+The same skills are also packaged as native plugins for Copilot CLI, Claude Code, and Codex:
 
 ```bash
 copilot plugin marketplace add LoreJob/brutus
@@ -135,6 +135,12 @@ copilot plugin install brutus@brutus
 ```bash
 claude plugin marketplace add LoreJob/brutus
 claude plugin install brutus@brutus
+```
+
+For Codex, register the repository marketplace, then install Brutus from the plugin browser:
+
+```bash
+codex plugin marketplace add LoreJob/brutus
 ```
 
 Other compatible Agent Skills clients can use the Skills CLI above. Plugin-specific installation and slash-command syntax vary by client.
