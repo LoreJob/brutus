@@ -1,7 +1,7 @@
 {
   "name": "brutus",
   "description": "Brutus: brutally honest, sector-specific CV screening against a job description. Binary ACCEPTED/REJECTED verdict, numeric scores, no coaching.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "author": {
     "name": "LoreJob",
     "url": "https://github.com/LoreJob"

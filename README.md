@@ -123,6 +123,22 @@ Supported apps include Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, O
 
 For apps with built-in skill import, follow their instructions. Claude.ai and Claude Desktop also accept the Brutus archive from the [latest release](https://github.com/LoreJob/brutus/releases/latest) under **Settings → Capabilities → Skills**.
 
+### Native plugin installs
+
+The same skills are also packaged as native plugins for Copilot CLI and Claude Code:
+
+```bash
+copilot plugin marketplace add LoreJob/brutus
+copilot plugin install brutus@brutus
+```
+
+```bash
+claude plugin marketplace add LoreJob/brutus
+claude plugin install brutus@brutus
+```
+
+Other compatible Agent Skills clients can use the Skills CLI above. Plugin-specific installation and slash-command syntax vary by client.
+
 ---
 
 ## How to Use
