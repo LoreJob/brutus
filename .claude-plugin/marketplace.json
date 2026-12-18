@@ -8,7 +8,7 @@
     {
       "name": "cv-screener",
       "source": "./",
-      "description": "Brutally honest, sector-specific CV screening against a job description. Binary ACCEPTED/REJECTED verdict, numeric scores, no coaching."
+      "description": "Brutus: brutally honest, sector-specific CV screening against a job description. Binary ACCEPTED/REJECTED verdict, numeric scores, no coaching."
     }
   ]
 }

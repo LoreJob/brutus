@@ -2,9 +2,9 @@ name: Validate Skill Files
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, dev, develop ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, dev, develop ]
 
 jobs:
   validate:

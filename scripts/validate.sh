@@ -32,6 +32,12 @@ else
 fi
 
 echo
+echo "Checking Brutus distribution..."
+grep -q 'Brutus' README.md && pass "README identifies product as Brutus" || fail "README must identify product as Brutus"
+grep -q 'npx skills add LoreJob/screener --skill cv-screener' README.md && pass "portable Agent Skills install documented" || fail "README missing portable Agent Skills install command"
+[ -f docs/assets/brutus.svg ] && pass "Brutus logo exists" || fail "missing docs/assets/brutus.svg"
+
+echo
 echo "Checking core references..."
 for f in "$REFS/SCREENING_PROTOCOL.md" "$REFS/ATS_KEYWORDS.md"; do
   [ -f "$f" ] && pass "$f exists" || fail "missing $f"

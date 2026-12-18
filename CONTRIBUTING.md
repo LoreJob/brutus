@@ -1,6 +1,6 @@
 # Contributing
 
-This guide explains how to contribute to the CV Screener skill — most commonly by adding a new sector module.
+This guide explains how to contribute to Brutus — most commonly by adding a new sector module.
 
 ---
 
@@ -15,7 +15,7 @@ This guide explains how to contribute to the CV Screener skill — most commonly
 
 ## Repository Structure
 
-The whole skill is one self-contained folder:
+The portable Agent Skill is one self-contained folder:
 
 ```
 skills/cv-screener/

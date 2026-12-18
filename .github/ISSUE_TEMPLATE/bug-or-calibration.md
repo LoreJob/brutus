@@ -14,6 +14,15 @@ labels: bug
 - [ ] Claude Code
 - [ ] Claude.ai / Claude Desktop / mobile app
 - [ ] Claude API
+- [ ] Codex CLI
+- [ ] Gemini CLI
+- [ ] GitHub Copilot CLI
+- [ ] OpenCode
+- [ ] Other Agent Skills client (name it below)
+
+Client and model:
+
+<!-- Include client/model name and version where known. -->
 
 ## To reproduce (anonymized!)
 

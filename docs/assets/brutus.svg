@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 320" shape-rendering="crispEdges">
+  <g fill="#282326">
+    <path d="M64 272h224v16H64z"/>
+    <path d="M304 64h96v16h16v16h16v144h-16v16h-96v-16h-16V80h16z"/>
+  </g>
+  <g fill="#fff0c8">
+    <path d="M320 80h64v16h-16v16h16v16h-16v16h16v16h-16v16h16v16h-16v16h16v16h-16v16h-48v-16h-16V96h16z"/>
+    <path d="M416 96h16v16h16v128h-16v16h-64v-16h16v-16h-16v-16h16v-16h-16v-16h16v-16h-16v-16h16v-16h-16v-16h16v-16h32z"/>
+  </g>
+  <g fill="#282326">
+    <path d="M320 88h24v8h-24zM320 96h8v8h-8zM320 104h24v8h-24z"/>
+    <path d="M352 88h8v8h-8zM360 96h8v8h-8zM368 104h8v8h-8z"/>
+  </g>
+  <g fill="#b9a57a">
+    <path d="M336 112h32v8h-32zM336 136h32v8h-32zM336 160h32v8h-32zM336 184h32v8h-32zM336 208h24v8h-24z"/>
+    <path d="M416 136h24v8h-24zM416 160h24v8h-24zM416 184h24v8h-24zM416 208h24v8h-24z"/>
+  </g>
+  <g fill="#282326">
+    <path d="M352 80h16v16h-16zM368 96h16v16h-16zM352 112h16v16h-16zM368 128h16v16h-16zM352 144h16v16h-16zM368 160h16v16h-16zM352 176h16v16h-16zM368 192h16v16h-16zM352 208h16v16h-16zM368 224h16v16h-16z"/>
+  </g>
+  <g fill="#282326">
+    <path d="M96 112h16v-32h16V64h16V48h16V32h16V16h32v16h16v16h16v16h16v32h16v48h-16v16h-16v16h-16v48h-16v32h-16v32h-32v-32h-16v-32h-16v-32h-16v-16H96v-16H80v-32h16z"/>
+    <path d="M112 224h48v48h-16v16h-32v-16h-16v-32h16zM176 224h48v16h16v32h-16v16h-32v-16h-16z"/>
+    <path d="M208 128h48v16h32v16h16v32h-16v16h-48v-16h-32z"/>
+  </g>
+  <g fill="#b84a3a">
+    <path d="M144 48V32h16V16h32v16h16v16h16v16h-32V48z"/>
+    <path d="M128 64h80v16h16v16h-16v16h-96V80h16z"/>
+  </g>
+  <g fill="#d89a50">
+    <path d="M112 96h112v16h16v16h-16v16h-16v16h-80v-16h-16v-16h-16v-16h16z"/>
+    <path d="M112 160h64v16h32v16h-16v16h-48v-16h-16v-16h-16z"/>
+    <path d="M224 136h48v16h16v16h-16v16h-48v-16h-16v-16h16z"/>
+  </g>
+  <g fill="#282326">
+    <path d="M128 112h16v16h-16zM192 112h16v16h-16zM160 128h16v16h-16z"/>
+    <path d="M112 176h16v16h-16zM192 176h16v16h-16z"/>
+    <path d="M240 144h32v16h-32zM272 160h16v16h-16z"/>
+  </g>
+  <g fill="#c47b3d">
+    <path d="M96 80h16v16H96zM224 80h16v16h-16zM96 128h16v16H96z"/>
+    <path d="M128 160h64v16h-16v16h-32v-16h-16z"/>
+    <path d="M208 144h32v16h-32zM240 160h32v16h-32z"/>
+  </g>
+  <g fill="#fff0c8">
+    <path d="M320 88h32v8h-32zM320 104h24v8h-24z"/>
+    <path d="M416 120h24v8h-24z"/>
+  </g>
+  <g fill="#282326">
+    <path d="M96 240h32v16H96zM192 240h32v16h-32z"/>
+    <path d="M320 64h64v8h-64zM416 88h16v8h-16z"/>
+  </g>
+</svg>
