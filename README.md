@@ -139,7 +139,7 @@ claude plugin install brutus@brutus
 
 Other compatible Agent Skills clients can use the Skills CLI above. Plugin-specific installation and slash-command syntax vary by client.
 
-See [PLUGINS.md](PLUGINS.md) for the metadata locations used by Copilot CLI and Claude Code.
+See the [plugin integration catalog](plugins/README.md) for client-specific guides and required metadata locations.
 
 ---
 
