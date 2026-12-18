@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "brutus",
+  "description": "Brutally honest, sector-specific CV screening against a job description.",
+  "version": "1.0.2",
+  "author": {
+    "name": "LoreJob",
+    "url": "https://github.com/LoreJob"
+  },
+  "homepage": "https://github.com/LoreJob/brutus",
+  "repository": "https://github.com/LoreJob/brutus",
+  "license": "MIT",
+  "keywords": ["cv", "resume", "screening", "ats", "recruiting"]
+}

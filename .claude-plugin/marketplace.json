@@ -8,7 +8,8 @@
     {
       "name": "brutus",
       "source": "./",
-      "description": "Brutus: brutally honest, sector-specific CV screening against a job description. Binary ACCEPTED/REJECTED verdict, numeric scores, no coaching."
+      "description": "Brutally honest, sector-specific CV screening against a job description.",
+      "version": "1.0.2"
     }
   ]
 }

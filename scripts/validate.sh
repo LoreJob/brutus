@@ -39,6 +39,14 @@ grep -q 'brutus-update brutus-exit' README.md && pass "update and exit skills in
 [ -f docs/assets/brutus.svg ] && pass "Brutus logo exists" || fail "missing docs/assets/brutus.svg"
 
 echo
+echo "Checking plugin manifests..."
+for f in "plugin.json" ".github/plugin/marketplace.json" ".claude-plugin/plugin.json" ".claude-plugin/marketplace.json"; do
+  [ -f "$f" ] && pass "$f exists" || fail "missing $f"
+done
+grep -q 'agent-plugins.org/schemas/1.0.0/plugin.schema.json' plugin.json && pass "Agent Plugins schema declared" || fail "root plugin.json must declare Agent Plugins 1.0 schema"
+grep -q '"source": "./"' .github/plugin/marketplace.json && pass "Copilot marketplace points to repository plugin" || fail "Copilot marketplace must point to plugin root"
+
+echo
 echo "Checking core references..."
 for f in "$REFS/SCREENING_PROTOCOL.md" "$REFS/ATS_KEYWORDS.md"; do
   [ -f "$f" ] && pass "$f exists" || fail "missing $f"
