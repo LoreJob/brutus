@@ -1,30 +1,31 @@
 <p align="center">
-  <img src="docs/assets/logo.png" width="220" alt="A pixel-art CV torn in half" />
+  <img src="docs/assets/brutus.svg" width="220" alt="Pixel-art Brutus tearing a CV in half" />
 </p>
 
-<h1 align="center">CV Screener</h1>
+<h1 align="center">Brutus</h1>
 
 <p align="center">
   <strong>the recruiter is not your friend</strong>
 </p>
 
 <p align="center">
-  A Claude skill that screens your CV against a real job description the way a real recruiter does:<br/>
+  An Agent Skill that screens your CV against a real job description the way a real recruiter does:<br/>
   in 6 seconds, with a binary verdict, and without sparing your feelings.<br/>
   <em>Not for the faint of heart. And don't take the REJECTED personally — everyone gets rejected.<br/>Here, at least, you find out exactly why.</em>
 </p>
 
 <p align="center">
-  <a href="https://github.com/LoreJob/screener/actions/workflows/validate.yml"><img src="https://github.com/LoreJob/screener/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="https://github.com/LoreJob/brutus/actions/workflows/validate.yml"><img src="https://github.com/LoreJob/brutus/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
-  <a href="https://github.com/LoreJob/screener/releases/latest"><img src="https://img.shields.io/github/v/release/LoreJob/screener" alt="Release"></a>
-  <a href="https://github.com/LoreJob/screener/stargazers"><img src="https://img.shields.io/github/stars/LoreJob/screener?style=flat&color=yellow" alt="Stars"></a>
+  <a href="https://github.com/LoreJob/brutus/releases/latest"><img src="https://img.shields.io/github/v/release/LoreJob/brutus" alt="Release"></a>
+  <a href="https://github.com/LoreJob/brutus/stargazers"><img src="https://img.shields.io/github/stars/LoreJob/brutus?style=flat&color=yellow" alt="Stars"></a>
 </p>
 
 <p align="center">
   <a href="#the-verdict-in-10-seconds">10-Second Demo</a> •
   <a href="#installation">Install</a> •
   <a href="#how-to-use">How to Use</a> •
+  <a href="#use-cases">Use Cases</a> •
   <a href="#covered-sectors">Sectors</a> •
   <a href="#privacy">Privacy</a> •
   <a href="examples/">Full Examples</a> •
@@ -110,44 +111,40 @@ Works in **English, Italiano, Español, Français, Português, Русский, �
 
 ## Installation
 
-### Claude.ai, Claude Desktop, or the mobile app — easiest
-
-1. Download **`cv-screener.zip`** from the [latest release](https://github.com/LoreJob/screener/releases/latest)
-2. Attach the zip in a chat with Claude and write: *"Add this skill to my skills"* — Claude installs it for you
-
-Alternatively, upload the zip manually under **Settings → Capabilities → Skills** (requires Pro, Max, Team, or Enterprise).
-
-### Claude Code — as a plugin
-
-```
-/plugin marketplace add LoreJob/screener
-/plugin install cv-screener@screener
-```
-
-### Claude Code — manual
+Brutus uses the open [Agent Skills](https://agentskills.io) format. Install it in compatible CLI and coding-agent apps with the Skills CLI (Node.js 22.20 or newer):
 
 ```bash
-git clone https://github.com/LoreJob/screener.git
-mkdir -p ~/.claude/skills
-cp -r screener/skills/cv-screener ~/.claude/skills/
+npx skills add LoreJob/brutus --skill brutus
 ```
 
-To install for a single project instead, copy it to `.claude/skills/` inside the project. Verify with `/skills`.
+Choose one or more apps when prompted. Add `-g` for a user-wide install or `--all` for all agents supported by the installer. This installs Brutus, not the apps or models.
 
-### Claude API / Agent SDK
+Supported apps include Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, OpenCode, Cursor, and [many others](https://github.com/vercel-labs/skills/blob/main/docs/agents.md#supported-agents). **Not every AI app supports Agent Skills.** The app must support the format; model choice alone is not enough. Features such as file uploads vary by app.
 
-Upload the `skills/cv-screener/` folder via the Skills API. See the [Agent Skills documentation](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) for details.
+For apps with built-in skill import, follow their instructions. Claude.ai and Claude Desktop also accept the Brutus archive from the [latest release](https://github.com/LoreJob/brutus/releases/latest) under **Settings → Capabilities → Skills**.
 
 ---
 
 ## How to Use
 
-1. Type **`screener`** in the chat (or just ask "is my CV good enough for this role?" — in any supported language)
+1. Type **`Brutus`** in the chat (or ask "is my CV good enough for this role?" — in any supported language)
 2. Upload or paste your **CV**
 3. Upload or paste the **full job description** — a job title alone is not accepted
 4. The skill identifies the sector from the JD, loads the matching evaluation module, and delivers the verdict
 
 Every verdict includes the full **ATS keyword scan**: every keyword extracted from the job description, grouped by category, each marked ✓ present / ~ synonym / ✗ missing — so you see exactly which words are filtering you out.
+
+---
+
+## Use Cases
+
+Brutus keeps one consistent workflow: screen a CV against a full job description. Upload support depends on your client; paste CV text if attachments are unavailable. Try it for:
+
+- **Your next application:** screen your CV against the exact role before applying.
+- **Several possible roles:** reuse the same CV, submit each full job description separately, and compare the individual verdicts. Brutus does not rank roles against each other.
+- **Career-advisor sessions:** review an anonymized CV and job description together. Treat the result as a heuristic discussion aid, not an automated hiring decision.
+
+Every run still requires both a CV and the full job description. Brutus does not rewrite CVs, coach candidates, or batch-rank applicants.
 
 ---
 
@@ -168,7 +165,7 @@ Every verdict includes the full **ATS keyword scan**: every keyword extracted fr
 
 Roles outside these sectors are still screened using the core protocol alone, with a note that sector calibration was not applied.
 
-All modules share the evaluation framework in [SCREENING_PROTOCOL.md](skills/cv-screener/references/SCREENING_PROTOCOL.md): same scoring methodology, same ATS logic, comparable verdicts — a 7/10 in consulting means the same rigor as a 7/10 in finance.
+All modules share the evaluation framework in [SCREENING_PROTOCOL.md](skills/brutus/references/SCREENING_PROTOCOL.md): same scoring methodology, same ATS logic, comparable verdicts — a 7/10 in consulting means the same rigor as a 7/10 in finance.
 
 ---
 
@@ -186,7 +183,7 @@ Its job is to tell you **whether your CV passes the bar** for a specific role an
 
 ## Privacy
 
-Your CV never leaves your conversation with Claude. The skill is a set of instruction files — it has **no backend, no analytics, no storage**, and sends nothing to the authors or to any third party. Processing happens entirely inside your Claude chat, under [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
+The Brutus skill is a set of instruction files — it has **no backend, no analytics, no storage**, and does not send CVs to its authors or another service. Your selected client and model process the CV under their own privacy policies; check those policies before sharing personal data. The Skills CLI is a separate third-party installer and may collect anonymous telemetry; set `DISABLE_TELEMETRY=1` to opt out.
 
 If you choose to [share an example](examples/README.md) with this repository, anonymize it first: no names, no contacts, no identifying details.
 
@@ -196,7 +193,7 @@ If you choose to [share an example](examples/README.md) with this repository, an
 
 In the spirit of the project, two things you should know:
 
-- **The ATS simulation is a heuristic.** Claude does not run a real ATS parser. The keyword analysis is rigorous, but if you paste your CV as plain text, layout problems (two-column designs, tables, headers) cannot be detected — upload the original PDF for the most realistic screen.
+- **The ATS simulation is a heuristic.** The selected AI model does not run a real ATS parser. The keyword analysis is rigorous, but if you paste your CV as plain text, layout problems (two-column designs, tables, headers) cannot be detected — upload the original PDF for the most realistic screen.
 - **The criteria mirror the market as it is, not as it should be.** Some real-world screening signals (employment gaps, employer prestige, target schools) are blunt and arguably unfair. The skill replicates how recruiters actually filter, because that is what you are up against — it is not an endorsement of those practices.
 
 ---
@@ -215,4 +212,4 @@ A real rejection costs you a silent inbox and three weeks of waiting. This one c
 
 ## License
 
-[MIT](LICENSE) — use freely, fork freely, deploy in your own Claude environments.
+[MIT](LICENSE) — use freely, fork freely, deploy in any compatible Agent Skills client.

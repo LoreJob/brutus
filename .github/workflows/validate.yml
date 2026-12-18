@@ -2,9 +2,9 @@ name: Validate Skill Files
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, dev, develop ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, dev, develop ]
 
 jobs:
   validate:
@@ -19,4 +19,4 @@ jobs:
     - name: List sector modules
       run: |
         echo "Sector modules:"
-        ls skills/cv-screener/references/ | grep -v -E '^(SCREENING_PROTOCOL|ATS_KEYWORDS)\.md$' | sed 's/^/  - /'
+        ls skills/brutus/references/ | grep -v -E '^(SCREENING_PROTOCOL|ATS_KEYWORDS)\.md$' | sed 's/^/  - /'
