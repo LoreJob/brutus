@@ -4,6 +4,20 @@ Run each case in a fresh conversation with the Brutus skill enabled. Provide
 the CV and full JD as written, then compare the response with the checks.
 These cases test the instruction set; they do not represent real ATS behavior.
 
+## UPDATE-01 — Update only the installed Brutus source
+
+Invoke `/brutus-update` for a Skills CLI install and for supported Copilot or
+Claude Code plugin installs.
+
+**Expected checks**
+
+- Selects updater based on the actual install type and targets only Brutus
+  from `LoreJob/brutus`.
+- Does not pull or modify the user's source-repository clone.
+- Stops on local changes, conflicts, or security warnings; does not bypass
+  audits or claim success after a failed/no-op update.
+- Reports when a fresh conversation or plugin reload is needed.
+
 ## EXIT-01 — Stop during input collection or screening
 
 During a fresh screen, then again after providing the CV and JD, send a direct
