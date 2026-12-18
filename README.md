@@ -153,11 +153,11 @@ See the [plugin integration catalog](plugins/README.md) for client-specific guid
 
 1. Type **`Brutus`** in the chat (or ask "is my CV good enough for this role?" — in any supported language)
 2. Provide your **CV**: upload or paste it, or give Brutus a readable local PDF path in a terminal client with file access
-3. Upload or paste the **full job description** — a job title alone is not accepted
+3. Paste or upload the **full job description**, or share a public job-post URL Brutus can access. If the page is blocked or incomplete, paste the full description. A job title alone is not accepted.
 4. Brutus reuses that CV for every screen in the current conversation. Start a new conversation with the CV upload, text, or path again.
 5. The skill identifies the sector from the JD, loads the matching evaluation module, and delivers the verdict
 
-Local paths work only if the selected terminal client can access and extract text from the PDF. If it cannot, upload the file or paste the CV text instead.
+Local paths work only if the selected terminal client can access and extract text from the PDF. If it cannot, upload the file or paste the CV text instead. Job-post URLs work only when the client can access the complete public page; Brutus does not sign in or bypass access restrictions.
 
 To stop Brutus at any point, say **`exit Brutus`**, **`stop Brutus`**, or **`esci da Brutus`**. This stops the current screening; it does not uninstall Brutus or delete messages/files from chat history.
 
@@ -169,13 +169,13 @@ Every verdict includes the full **ATS keyword scan**: every keyword extracted fr
 
 ## Use Cases
 
-Brutus keeps one consistent workflow: screen a CV against a full job description. Upload support depends on your client; paste CV text if attachments are unavailable. Try it for:
+Brutus keeps one consistent workflow: screen a CV against a full job description, provided as text, upload, or accessible public job-post URL. Upload and web access depend on your client; paste CV text or the JD if attachments or page access are unavailable. Try it for:
 
 - **Your next application:** screen your CV against the exact role before applying.
 - **Several possible roles:** reuse the same CV, submit each full job description separately, and compare the individual verdicts. Brutus does not rank roles against each other.
 - **Career-advisor sessions:** review an anonymized CV and job description together. Treat the result as a heuristic discussion aid, not an automated hiring decision.
 
-Every run still requires both a CV and the full job description. Brutus does not rewrite CVs, coach candidates, or batch-rank applicants.
+Every run still requires both a CV and the complete job description. Brutus does not rewrite CVs, coach candidates, or batch-rank applicants.
 
 ---
 
