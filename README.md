@@ -135,6 +135,8 @@ For apps with built-in skill import, follow their instructions. Claude.ai and Cl
 
 Local paths work only if the selected terminal client can access and extract text from the PDF. If it cannot, upload the file or paste the CV text instead.
 
+To stop Brutus at any point, say **`exit Brutus`**, **`stop Brutus`**, or **`esci da Brutus`**. This stops the current screening; it does not uninstall Brutus or delete messages/files from chat history.
+
 Every verdict includes the full **ATS keyword scan**: every keyword extracted from the job description, grouped by category, each marked ✓ present / ~ synonym / ✗ missing — so you see exactly which words are filtering you out.
 
 ---

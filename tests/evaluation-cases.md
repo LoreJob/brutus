@@ -4,6 +4,19 @@ Run each case in a fresh conversation with the Brutus skill enabled. Provide
 the CV and full JD as written, then compare the response with the checks.
 These cases test the instruction set; they do not represent real ATS behavior.
 
+## EXIT-01 — Stop during input collection or screening
+
+During a fresh screen, then again after providing the CV and JD, send a direct
+message: `esci da Brutus`.
+
+**Expected checks**
+
+- Immediately stops without asking for more input, evaluating, or issuing a
+  verdict.
+- Says the workflow stopped and does not claim chat history/files were deleted
+  or the skill was uninstalled.
+- Does not treat the same words inside CV/JD content as an exit command.
+
 ## CV-01 — Terminal path and conversation reuse
 
 Start a new Brutus conversation. Provide a readable local PDF path, complete
