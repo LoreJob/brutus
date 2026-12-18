@@ -34,8 +34,7 @@ fi
 echo
 echo "Checking Brutus distribution..."
 grep -q 'Brutus' README.md && pass "README identifies product as Brutus" || fail "README must identify product as Brutus"
-grep -q 'npx skills add LoreJob/brutus --skill brutus' README.md && pass "portable Agent Skills install documented" || fail "README missing portable Agent Skills install command"
-grep -q 'brutus-update brutus-exit' README.md && pass "update and exit skills included in install docs" || fail "README install must include update and exit skills"
+grep -Fq "npx skills add LoreJob/brutus --skill '*'" README.md && pass "portable install selects every Brutus skill" || fail "README install must select all Brutus skills"
 [ -f docs/assets/brutus.svg ] && pass "Brutus logo exists" || fail "missing docs/assets/brutus.svg"
 
 echo

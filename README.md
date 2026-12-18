@@ -114,10 +114,10 @@ Works in **English, Italiano, Español, Français, Português, Русский, �
 Brutus uses the open [Agent Skills](https://agentskills.io) format. Install it in compatible CLI and coding-agent apps with the Skills CLI (Node.js 22.20 or newer):
 
 ```bash
-npx skills add LoreJob/brutus --skill brutus brutus-update brutus-exit
+npx skills add LoreJob/brutus --skill '*'
 ```
 
-Choose one or more apps when prompted. Add `-g` for a user-wide install or `--all` for all agents supported by the installer. This installs Brutus and its update/exit commands, not the apps or models.
+`--skill '*'` installs every Brutus skill, including update and exit commands, while the installer prompts you to choose compatible apps. Add `-g` for a user-wide install or `--all` to install to all agents supported by the installer. New Brutus skills are included automatically.
 
 Supported apps include Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, OpenCode, Cursor, and [many others](https://github.com/vercel-labs/skills/blob/main/docs/agents.md#supported-agents). **Not every AI app supports Agent Skills.** The app must support the format; model choice alone is not enough. Features such as file uploads vary by app.
 
