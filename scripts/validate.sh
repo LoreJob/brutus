@@ -35,6 +35,10 @@ echo
 echo "Checking Brutus distribution..."
 grep -q 'Brutus' README.md && pass "README identifies product as Brutus" || fail "README must identify product as Brutus"
 grep -Fq "npx skills add LoreJob/brutus --skill '*'" README.md && pass "portable install selects every Brutus skill" || fail "README install must select all Brutus skills"
+[ -f "plugins/README.md" ] && pass "plugin integration catalog exists" || fail "missing plugins/README.md"
+[ -f "plugins/copilot/README.md" ] && pass "Copilot plugin guide exists" || fail "missing plugins/copilot/README.md"
+[ -f "plugins/claude/README.md" ] && pass "Claude plugin guide exists" || fail "missing plugins/claude/README.md"
+[ -f "PLUGINS.md" ] && fail "obsolete root plugin guide remains" || pass "plugin guide organized under plugins/"
 [ -f docs/assets/brutus.svg ] && pass "Brutus logo exists" || fail "missing docs/assets/brutus.svg"
 
 echo
