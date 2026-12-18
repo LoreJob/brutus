@@ -74,7 +74,7 @@ Common synonym pairs:
 
 ## ATS Score Penalty Table
 
-Apply these penalties after calculating the base ATS score:
+Subtract these penalties from the base ATS score defined in `SCREENING_PROTOCOL.md`:
 
 | Issue | Penalty |
 |---|---|
@@ -87,7 +87,7 @@ Apply these penalties after calculating the base ATS score:
 | Special Unicode characters | –0.3 point |
 | Scanned/image-based PDF | –3.0 points (catastrophic — ATS cannot read it at all) |
 
-Minimum ATS score after penalties: 0.0. Do not go negative.
+Apply each finding once, except non-standard section titles (per title) and missing dates (per position). Do not apply a penalty if the provided CV format does not let you assess that issue; report it as not assessable instead. Minimum final ATS score after penalties: 0.0. Do not go negative.
 
 ---
 

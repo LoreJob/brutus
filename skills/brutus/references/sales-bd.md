@@ -43,7 +43,6 @@ Salesforce, HubSpot, Microsoft Dynamics, Outreach, Salesloft, Gong, Clari, Linke
 
 ### Strong Red Flags (heavily penalizes score)
 
-- Average tenure under 18 months across three or more sales roles — in sales this usually means missed targets, not ambition
 - "Responsible for business development" framing with zero named outcomes
 - Attainment mentioned only as a single career-best ("achieved 150% of quota") with no year-by-year picture
 - Only team or company results, no personal attainment
@@ -80,7 +79,7 @@ Adjust the standard scoring weights for sales & business development specificall
 | Achievement Quality | 20% | 35% — quota attainment and revenue outcomes dominate the decision |
 | Formatting & Clarity | 10% | 8% — clean and scannable is the baseline |
 | Education & Credentials | 10% | 4% — almost irrelevant past the first sales job |
-| Career Trajectory | 5% | 8% — progression and tenure pattern are strong predictors |
+| Career Trajectory | 5% | 8% — demonstrated role-relevant scope and progression |
 
 Note: These are internal weighting adjustments. Still report all six components in the output.
 
@@ -98,7 +97,7 @@ Revenue scope:             [Stated / Vague / Absent]
 Deal profile match:        [Aligned / Partial / Misaligned]
 Hunting vs farming fit:    [Aligned / Partial / Misaligned]
 Process & CRM discipline:  [Present / Absent]
-Tenure pattern:            [Stable / Acceptable / Job-hopper]
+Role-relevant progression: [Clear / Mixed / Not evident]
 
 ```
 

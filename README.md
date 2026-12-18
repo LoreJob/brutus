@@ -194,7 +194,7 @@ If you choose to [share an example](examples/README.md) with this repository, an
 In the spirit of the project, two things you should know:
 
 - **The ATS simulation is a heuristic.** The selected AI model does not run a real ATS parser. The keyword analysis is rigorous, but if you paste your CV as plain text, layout problems (two-column designs, tables, headers) cannot be detected — upload the original PDF for the most realistic screen.
-- **The criteria mirror the market as it is, not as it should be.** Some real-world screening signals (employment gaps, employer prestige, target schools) are blunt and arguably unfair. The skill replicates how recruiters actually filter, because that is what you are up against — it is not an endorsement of those practices.
+- **The screening is evidence-based, not a real ATS or hiring decision.** Brutus compares information shown in the CV with explicit job requirements. It does not treat employer or university prestige, career breaks, or non-linear paths as evidence of ability. Missing CV evidence means "not demonstrated," not proof that the candidate lacks a skill or qualification.
 
 ---
 

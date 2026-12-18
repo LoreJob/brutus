@@ -54,7 +54,6 @@ Core: maintenance management, CMMS, predictive maintenance, preventive maintenan
 - No union management experience for unionized environments where the JD implies it
 - Unrealistic scope inflation (e.g., claiming full P&L ownership for a role that was clearly a support function)
 - No CAPEX / investment project experience for senior roles where site development is in scope
-- Multiple short tenures at manufacturing sites — operations roles reward tenure and knowledge of the plant; job hopping is a serious concern
 - No international or multi-site experience for regional/global operations roles
 
 ### Manufacturing Quality Signals
@@ -89,7 +88,7 @@ Operations roles involve production stoppages, quality escapes, supply disruptio
 | Achievement Quality | 20% | 25% — quantified improvement is the language of operations |
 | Formatting & Clarity | 10% | 5% — function over form in operations |
 | Education & Credentials | 10% | 7% — certifications matter; degree field less so |
-| Career Trajectory | 5% | 3% — stability and depth valued over progression speed |
+| Career Trajectory | 5% | 3% — operational depth and role-relevant scope |
 
 ---
 
