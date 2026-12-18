@@ -15,10 +15,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/LoreJob/screener/actions/workflows/validate.yml"><img src="https://github.com/LoreJob/screener/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="https://github.com/LoreJob/brutus/actions/workflows/validate.yml"><img src="https://github.com/LoreJob/brutus/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
-  <a href="https://github.com/LoreJob/screener/releases/latest"><img src="https://img.shields.io/github/v/release/LoreJob/screener" alt="Release"></a>
-  <a href="https://github.com/LoreJob/screener/stargazers"><img src="https://img.shields.io/github/stars/LoreJob/screener?style=flat&color=yellow" alt="Stars"></a>
+  <a href="https://github.com/LoreJob/brutus/releases/latest"><img src="https://img.shields.io/github/v/release/LoreJob/brutus" alt="Release"></a>
+  <a href="https://github.com/LoreJob/brutus/stargazers"><img src="https://img.shields.io/github/stars/LoreJob/brutus?style=flat&color=yellow" alt="Stars"></a>
 </p>
 
 <p align="center">
@@ -111,52 +111,17 @@ Works in **English, Italiano, Español, Français, Português, Русский, �
 
 ## Installation
 
-Brutus uses the open [Agent Skills](https://agentskills.io) format. Install it in any supported client with the Skills CLI (Node.js 22.20 or newer):
+Brutus uses the open [Agent Skills](https://agentskills.io) format. Install it in compatible CLI and coding-agent apps with the Skills CLI (Node.js 22.20 or newer):
 
 ```bash
-npx skills add LoreJob/screener --skill cv-screener
+npx skills add LoreJob/brutus --skill cv-screener
 ```
 
-Choose the client(s) when prompted. Add `-g` to install for your user account instead of the current project. To install into every agent detected by the CLI, use `--all`; this installs the skill files but does not install those agents. The [live supported-agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md#supported-agents) changes over time. Agent Skills support and available features vary by client; a model provider alone does not guarantee compatibility.
+Choose one or more apps when prompted. Add `-g` for a user-wide install or `--all` for all agents supported by the installer. This installs Brutus, not the apps or models.
 
-| Client | Agent Skills support | Install |
-|---|---|---|
-| Claude Code | Native skill and plugin support | Skills CLI above or [Claude plugin](#claude-code-as-a-plugin) |
-| Codex CLI | Agent Skills standard | Skills CLI above |
-| Gemini CLI | Agent Skills standard | Skills CLI above |
-| GitHub Copilot CLI | Agent Skills standard | Skills CLI above |
-| OpenCode | Agent Skills standard | Skills CLI above |
-| Other supported agents | See live supported-agent list | Skills CLI above |
+Supported apps include Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, OpenCode, Cursor, and [many others](https://github.com/vercel-labs/skills/blob/main/docs/agents.md#supported-agents). **Not every AI app supports Agent Skills.** The app must support the format; model choice alone is not enough. Features such as file uploads vary by app.
 
-### Claude apps
-
-Claude.ai, Claude Desktop, and the mobile app support direct upload:
-
-1. Download **`cv-screener.zip`** from the [latest release](https://github.com/LoreJob/screener/releases/latest)
-2. Attach the zip in a chat with Claude and write: *"Add this skill to my skills"* — Claude installs it for you
-
-Alternatively, upload the zip manually under **Settings → Capabilities → Skills** (requires Pro, Max, Team, or Enterprise).
-
-### Claude Code as a plugin
-
-```
-/plugin marketplace add LoreJob/screener
-/plugin install cv-screener@screener
-```
-
-### Claude Code manual install
-
-```bash
-git clone https://github.com/LoreJob/screener.git
-mkdir -p ~/.claude/skills
-cp -r screener/skills/cv-screener ~/.claude/skills/
-```
-
-To install for a single project instead, copy it to `.claude/skills/` inside the project. Verify with `/skills`.
-
-### Claude API / Agent SDK
-
-Upload the `skills/cv-screener/` folder via the Skills API. See the [Agent Skills documentation](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) for details.
+For apps with built-in skill import, follow their instructions. Claude.ai and Claude Desktop also accept **`cv-screener.zip`** from the [latest release](https://github.com/LoreJob/brutus/releases/latest) under **Settings → Capabilities → Skills**.
 
 ---
 

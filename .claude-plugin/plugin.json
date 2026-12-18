@@ -6,8 +6,8 @@
     "name": "LoreJob",
     "url": "https://github.com/LoreJob"
   },
-  "homepage": "https://github.com/LoreJob/screener",
-  "repository": "https://github.com/LoreJob/screener",
+  "homepage": "https://github.com/LoreJob/brutus",
+  "repository": "https://github.com/LoreJob/brutus",
   "license": "MIT",
   "keywords": ["cv", "resume", "screening", "ats", "recruiting"]
 }
