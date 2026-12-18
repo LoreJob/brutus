@@ -75,6 +75,7 @@ for name in brutus-update brutus-exit; do
   fi
 done
 grep -q 'untracked' skills/brutus-update/SKILL.md && pass "updater handles untracked project skills" || fail "updater must detect untracked project skills"
+grep -Fq "npx skills add LoreJob/brutus --skill '*'" skills/brutus-update/SKILL.md && pass "updater gives untracked-skill recovery command" || fail "updater must include the recovery command for untracked project skills"
 grep -q 'Never run `skills update` from a non-interactive shell/tool' skills/brutus-update/SKILL.md && pass "updater requires interactive security-audit review" || fail "updater must not bypass non-interactive audit prompts"
 
 echo

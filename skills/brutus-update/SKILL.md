@@ -53,10 +53,14 @@ npx skills update brutus brutus-update brutus-exit --source LoreJob/brutus --glo
 
 `skills list` marks installs without a `skills-lock.json` source record as
 `untracked`; `skills check` is read-only. Do not update, remove, or overwrite
-untracked project copies. Report their names and explain that the consuming
-project must track them. To adopt them, back up and inspect the existing
-folders, then run this interactively from that project and review any
-replacement prompt:
+untracked project copies. If any Brutus project copy is untracked, the final
+response must name each copy, say it was left untouched, explain that the
+consuming project must track it, and include the adoption command below—even
+when the global install is already up to date. Never end with only "no update
+applied" or "already up to date" while an untracked project copy remains.
+
+To adopt an untracked copy, back up and inspect the existing folders, then run
+this interactively from that project and review any replacement prompt:
 
 ```bash
 npx skills add LoreJob/brutus --skill '*'
