@@ -58,13 +58,6 @@ A complete screening run. All names and details are fictional.
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- SECTOR IDENTIFIED: STRATEGY CONSULTING
- SECTOR MODULE:     consulting.md
- ROLE:              Junior Consultant
- COMPANY:           Athena Strategy Partners
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  VERDICT: REJECTED
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -89,16 +82,17 @@ A complete screening run. All names and details are fictional.
 
 ── ATS KEYWORD SCAN ───────────────────────────
 
- Matched 3 of 18 keywords, 3 partially (25%)
+ Keyword coverage 6/18
+ (3 exact, 3 partial)
 
- Hard skills (1/7)
+ Hard skills (2/7)
    ~ Excel            ~ PowerPoint
    ✗ financial modeling
    ✗ market sizing    ✗ benchmarking
    ✗ competitor analysis
    ✗ business case
 
- Soft skills (1.5/2)
+ Soft skills (2/2)
    ✓ communication
    ~ structured problem-solving
 
@@ -114,11 +108,11 @@ A complete screening run. All names and details are fictional.
 
  ✓ exact   ~ synonym (half credit)   ✗ missing
 
- Formatting flags: None detected
+ Formatting flags: Not assessable from pasted text
 
 ── CONSULTING FIT SIGNALS ─────────────────────
 
- Prestige of prior employers:  None
+ Relevant prior experience:  Limited
  Structured thinking evidence: Absent
  Quantification quality:       Absent
  Practice area match:          Misaligned
@@ -174,7 +168,9 @@ Two things to note:
 
 - The **ATS KEYWORD SCAN** lists every keyword extracted from the JD with
   its match state — exact (✓), synonym at half credit (~), or missing (✗).
-  The score follows from the counts: (3 + 0.5 × 3) / 18 × 10 = 2.5.
+  Coverage counts exact and partial matches; the ATS score uses weighted
+  credit: (3 + 0.5 × 3) / 18 × 10 = 2.5. No layout penalty is applied
+  because the example provides pasted text, not the original CV layout.
 - The weights in the breakdown are the consulting module's calibration
   adjustments, not the core protocol defaults — exactly as the module
   specifies.

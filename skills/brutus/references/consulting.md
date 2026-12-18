@@ -36,17 +36,14 @@ financial services, healthcare, pharma, consumer goods, FMCG, retail, public sec
 
 ### Hard Disqualifiers (automatic REJECTED)
 
-These are non-negotiable for serious consulting firms:
+Apply only when supported by the JD and evidence in the CV:
 
-1. **Education below threshold** — For MBB and equivalent: no target school degree (top-20 globally, or top program in the relevant country) and no MBA from a top-20 school. Exception: exceptional professional track record at a peer firm.
+1. **Missing mandatory qualification** — Reject only when the JD explicitly requires a degree, field, or credential and the CV does not show it. Do not use university rankings or employer names as substitutes for role-relevant evidence.
 2. **No evidence of structured thinking** — CV reads as a list of tasks. Zero framing of problems solved, analyses conducted, or impact delivered.
 3. **No quantification whatsoever** — Consulting lives on data. A CV with no numbers (%, €/$, team size, timeline) signals someone who doesn't think quantitatively.
-4. **Unexplained employment gap > 12 months** — Without a clear explanation (MBA, parental leave, illness with note), this raises concerns in consulting.
-5. **Declining career trajectory** — Moving to smaller, less prestigious, or less relevant organizations over time.
 
 ### Strong Red Flags (heavily penalizes score)
 
-- Tenure averaging under 18 months per role (outside of known rotation programs)
 - No international or multi-market exposure for global firm JDs
 - CV longer than 2 pages (junior/mid level) or more than 3 pages (senior/partner level)
 - Generic, non-consulting language — "responsible for managing daily operations" instead of impact-focused framing
@@ -58,8 +55,8 @@ These are non-negotiable for serious consulting firms:
 
 Beyond keyword matching, assess these consulting-specific quality signals:
 
-**1. Prestige of Prior Employers**
-Consulting firms are prestige-conscious. Prior experience at McKinsey/BCG/Bain/Oliver Wyman/LEK/ATK/Monitor is a strong positive signal. Big 4 advisory is a positive. Unknown boutiques do not carry weight unless their sector expertise is directly relevant to the JD.
+**1. Relevance of Prior Work**
+Assess demonstrated responsibilities, analytical methods, client exposure, and outcomes against the JD. Do not infer candidate quality from employer recognition or size; unfamiliar employers are not a negative signal.
 
 **2. Client-Side = Internal Consulting?**
 Strategy roles at major corporations (e.g., Group Strategy at Unilever) are acceptable but treated differently from external consulting. Acknowledge this gap explicitly in the assessment.
@@ -89,7 +86,7 @@ Adjust the standard scoring weights for consulting specifically:
 | Achievement Quality | 20% | 25% — quantified impact is essential |
 | Formatting & Clarity | 10% | 10% — clean, scannable CV is a baseline expectation |
 | Education & Credentials | 10% | 8% — matters less for experienced hires |
-| Career Trajectory | 5% | 2% — prestige of trajectory matters more than direction |
+| Career Trajectory | 5% | 2% — role-relevant progression and scope |
 
 Note: These are internal weighting adjustments. Still report all six components in the output.
 
@@ -102,7 +99,7 @@ Add this section to the standard output after the ATS KEYWORD SCAN block, using 
 ```
 ── CONSULTING FIT SIGNALS ─────────────────────
 
-Prestige of prior employers: [Strong / Acceptable / Weak / None]
+Relevant prior experience:  [Strong / Partial / Limited / None evident]
 Structured thinking evidence: [Present / Absent]
 Quantification quality:       [Strong / Partial / Absent]
 Practice area match:          [Aligned / Partial / Misaligned]
