@@ -52,6 +52,12 @@ grep -q 'agent-plugins.org/schemas/1.0.0/plugin.schema.json' plugin.json && pass
 grep -q '"source": "./"' .github/plugin/marketplace.json && pass "Copilot marketplace points to repository plugin" || fail "Copilot marketplace must point to plugin root"
 grep -q '"source": "url"' .agents/plugins/marketplace.json && pass "Codex marketplace uses remote plugin source" || fail "Codex marketplace must use a remote plugin source"
 grep -q 'https://github.com/LoreJob/brutus' .agents/plugins/marketplace.json && pass "Codex marketplace points to Brutus repository" || fail "Codex marketplace must point to Brutus repository"
+manifest_versions=$(grep -h '"version":' plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json .github/plugin/marketplace.json | sed 's/.*"version": *"\([^"]*\)".*/\1/' | sort -u)
+if [ "$(printf '%s\n' "$manifest_versions" | wc -l | tr -d ' ')" -eq 1 ] && [ -n "$manifest_versions" ]; then
+  pass "manifest versions aligned ($manifest_versions)"
+else
+  fail "manifest versions diverge: $(printf '%s ' $manifest_versions)"
+fi
 
 echo
 echo "Checking core references..."
