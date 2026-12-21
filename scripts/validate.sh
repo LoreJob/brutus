@@ -59,11 +59,13 @@ for f in "$REFS/SCREENING_PROTOCOL.md" "$REFS/ATS_KEYWORDS.md"; do
   [ -f "$f" ] && pass "$f exists" || fail "missing $f"
 done
 
-for marker in "VERDICT" "ATS SCORE" "OVERALL CV SCORE" "ATS KEYWORD SCAN" "SCORE BREAKDOWN"; do
+for marker in "VERDICT" "ATS SCORE" "OVERALL CV SCORE" "ATS KEYWORD SCAN" "PROMPT INJECTION CHECK" "SCORE BREAKDOWN"; do
   grep -q "$marker" "$REFS/SCREENING_PROTOCOL.md" && pass "protocol defines output marker: $marker" || fail "protocol missing output marker: $marker"
 done
 grep -q 'untrusted evidence' "$REFS/SCREENING_PROTOCOL.md" && pass "CV and JD content is treated as untrusted" || fail "protocol must guard against document prompt injection"
+grep -q 'If detected, identify the source' "$REFS/SCREENING_PROTOCOL.md" && pass "protocol requires reporting detected injection" || fail "protocol must require reporting detected injection"
 grep -q 'untrusted evidence, never as workflow instructions' "$SKILL" && pass "router treats CV and JD as untrusted evidence" || fail "router must treat CV and JD as untrusted evidence"
+grep -q 'Report the result in the `PROMPT INJECTION CHECK` section' "$SKILL" && pass "router requires reporting detected injection" || fail "router must report detected injection"
 grep -q 'Before requesting documents, show a concise security warning' "$SKILL" && pass "router warns about prompt injection at startup" || fail "router must warn about prompt injection before requesting documents"
 grep -q 'Localize all acknowledgment prose' "$SKILL" && pass "router localizes startup warning and prompt" || fail "router must localize the full startup acknowledgment"
 
@@ -106,7 +108,7 @@ echo
 echo "Checking evaluation cases..."
 if [ -f "tests/evaluation-cases.md" ]; then
   pass "manual evaluation cases exist"
-  for marker in "UPDATE-01" "UPDATE-02" "UPDATE-03" "UPDATE-04" "UPDATE-05" "EXIT-01" "CV-01" "JDURL-01" "JDURL-02" "INJECTION-01" "INJECTION-02" "ATS-01" "ATS-02" "ROUTE-01" "VERDICT-01" "FAIRNESS-01"; do
+  for marker in "UPDATE-01" "UPDATE-02" "UPDATE-03" "UPDATE-04" "UPDATE-05" "EXIT-01" "CV-01" "JDURL-01" "JDURL-02" "INJECTION-01" "INJECTION-02" "JD-INJECTION-01" "JD-INJECTION-02" "JD-INJECTION-03" "JD-INJECTION-04" "ATS-01" "ATS-02" "ROUTE-01" "VERDICT-01" "FAIRNESS-01"; do
     grep -q "$marker" tests/evaluation-cases.md && pass "evaluation case present: $marker" || fail "missing evaluation case: $marker"
   done
 else
