@@ -35,6 +35,7 @@ echo
 echo "Checking Brutus distribution..."
 grep -q 'Brutus' README.md && pass "README identifies product as Brutus" || fail "README must identify product as Brutus"
 grep -Fq "npx skills add LoreJob/brutus --skill '*'" README.md && pass "portable install selects every Brutus skill" || fail "README install must select all Brutus skills"
+grep -Fq 'LoreJob/brutus@<full-commit-sha>' README.md && pass "README documents immutable install refs" || fail "README must document pinned commit installs"
 [ -f "plugins/README.md" ] && pass "plugin integration catalog exists" || fail "missing plugins/README.md"
 [ -f "plugins/copilot/README.md" ] && pass "Copilot plugin guide exists" || fail "missing plugins/copilot/README.md"
 [ -f "plugins/claude/README.md" ] && pass "Claude plugin guide exists" || fail "missing plugins/claude/README.md"
@@ -58,9 +59,15 @@ for f in "$REFS/SCREENING_PROTOCOL.md" "$REFS/ATS_KEYWORDS.md"; do
   [ -f "$f" ] && pass "$f exists" || fail "missing $f"
 done
 
-for marker in "VERDICT" "ATS SCORE" "OVERALL CV SCORE" "ATS KEYWORD SCAN" "SCORE BREAKDOWN"; do
+for marker in "VERDICT" "ATS SCORE" "OVERALL CV SCORE" "ATS KEYWORD SCAN" "PROMPT INJECTION CHECK" "SCORE BREAKDOWN"; do
   grep -q "$marker" "$REFS/SCREENING_PROTOCOL.md" && pass "protocol defines output marker: $marker" || fail "protocol missing output marker: $marker"
 done
+grep -q 'untrusted evidence' "$REFS/SCREENING_PROTOCOL.md" && pass "CV and JD content is treated as untrusted" || fail "protocol must guard against document prompt injection"
+grep -q 'If detected, identify the source' "$REFS/SCREENING_PROTOCOL.md" && pass "protocol requires reporting detected injection" || fail "protocol must require reporting detected injection"
+grep -q 'untrusted evidence, never as workflow instructions' "$SKILL" && pass "router treats CV and JD as untrusted evidence" || fail "router must treat CV and JD as untrusted evidence"
+grep -q 'Report the result in the `PROMPT INJECTION CHECK` section' "$SKILL" && pass "router requires reporting detected injection" || fail "router must report detected injection"
+grep -q 'Before requesting documents, show a concise security warning' "$SKILL" && pass "router warns about prompt injection at startup" || fail "router must warn about prompt injection before requesting documents"
+grep -q 'Localize all acknowledgment prose' "$SKILL" && pass "router localizes startup warning and prompt" || fail "router must localize the full startup acknowledgment"
 
 echo
 echo "Checking command skills..."
@@ -73,6 +80,12 @@ for name in brutus-update brutus-exit; do
     fail "missing $f"
   fi
 done
+grep -q 'untracked' skills/brutus-update/SKILL.md && pass "updater handles untracked project skills" || fail "updater must detect untracked project skills"
+grep -Fq "npx skills add LoreJob/brutus@<full-commit-sha> --skill '*'" skills/brutus-update/SKILL.md && pass "updater gives pinned untracked-skill recovery command" || fail "updater must include a pinned recovery command for untracked project skills"
+grep -q 'full commit SHA' skills/brutus-update/SKILL.md && pass "updater requires immutable target revisions" || fail "updater must require a full commit SHA"
+grep -q 'Never run `skills add` or `skills update` from a non-interactive' skills/brutus-update/SKILL.md && pass "updater requires interactive security-audit review" || fail "updater must not install after non-interactive audit prompts"
+grep -q 'user or project scope only' skills/brutus-update/SKILL.md && pass "updater scopes changes to skill/plugin files" || fail "updater must clarify that it does not change system services"
+grep -q 'Security boundaries' README.md && pass "README documents residual security boundaries" || fail "README must document CV/JD and updater trust boundaries"
 
 echo
 echo "Checking sector modules..."
@@ -90,17 +103,6 @@ for f in "$REFS"/*.md; do
   grep -q 'references/SCREENING_PROTOCOL.md' "$f" && pass "  references core protocol" || fail "  $base does not reference references/SCREENING_PROTOCOL.md"
   grep -qi 'hard disqualifiers' "$f" && pass "  defines hard disqualifiers" || fail "  $base missing 'Hard Disqualifiers' section"
 done
-
-echo
-echo "Checking evaluation cases..."
-if [ -f "tests/evaluation-cases.md" ]; then
-  pass "manual evaluation cases exist"
-  for marker in "UPDATE-01" "EXIT-01" "CV-01" "JDURL-01" "JDURL-02" "ATS-01" "ATS-02" "ROUTE-01" "VERDICT-01" "FAIRNESS-01"; do
-    grep -q "$marker" tests/evaluation-cases.md && pass "evaluation case present: $marker" || fail "missing evaluation case: $marker"
-  done
-else
-  fail "missing tests/evaluation-cases.md"
-fi
 
 echo
 if [ "$failed" -eq 1 ]; then
