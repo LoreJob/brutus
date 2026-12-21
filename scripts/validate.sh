@@ -105,17 +105,6 @@ for f in "$REFS"/*.md; do
 done
 
 echo
-echo "Checking evaluation cases..."
-if [ -f "tests/evaluation-cases.md" ]; then
-  pass "manual evaluation cases exist"
-  for marker in "UPDATE-01" "UPDATE-02" "UPDATE-03" "UPDATE-04" "UPDATE-05" "EXIT-01" "CV-01" "JDURL-01" "JDURL-02" "INJECTION-01" "INJECTION-02" "JD-INJECTION-01" "JD-INJECTION-02" "JD-INJECTION-03" "JD-INJECTION-04" "ATS-01" "ATS-02" "ROUTE-01" "VERDICT-01" "FAIRNESS-01"; do
-    grep -q "$marker" tests/evaluation-cases.md && pass "evaluation case present: $marker" || fail "missing evaluation case: $marker"
-  done
-else
-  fail "missing tests/evaluation-cases.md"
-fi
-
-echo
 if [ "$failed" -eq 1 ]; then
   echo "Validation failed."
   exit 1

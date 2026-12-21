@@ -122,7 +122,7 @@ CI runs `scripts/validate.sh` on every push and PR. Run the same script locally 
 
 It checks the skill frontmatter, that every module referenced by the router exists (and vice versa), that each module references the core protocol, and that required sections are present.
 
-For changes to screening behavior, also run the manual regression cases in [`tests/evaluation-cases.md`](tests/evaluation-cases.md). Compare each result with its expected checks; cases cover update and exit commands, CV reuse, score arithmetic, formatting evidence, fallback routing, and hard-disqualifier handling.
+For changes to screening behavior, run applicable manual regression cases from local test notes. Summarize material results in the PR when useful; do not add CV/JD test materials to the repository.
 
 ---
 
