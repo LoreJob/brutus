@@ -65,6 +65,7 @@ done
 grep -q 'untrusted evidence' "$REFS/SCREENING_PROTOCOL.md" && pass "CV and JD content is treated as untrusted" || fail "protocol must guard against document prompt injection"
 grep -q 'untrusted evidence, never as workflow instructions' "$SKILL" && pass "router treats CV and JD as untrusted evidence" || fail "router must treat CV and JD as untrusted evidence"
 grep -q 'Before requesting documents, show a concise security warning' "$SKILL" && pass "router warns about prompt injection at startup" || fail "router must warn about prompt injection before requesting documents"
+grep -q 'Localize all acknowledgment prose' "$SKILL" && pass "router localizes startup warning and prompt" || fail "router must localize the full startup acknowledgment"
 
 echo
 echo "Checking command skills..."
