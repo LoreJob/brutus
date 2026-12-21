@@ -35,6 +35,7 @@ echo
 echo "Checking Brutus distribution..."
 grep -q 'Brutus' README.md && pass "README identifies product as Brutus" || fail "README must identify product as Brutus"
 grep -Fq "npx skills add LoreJob/brutus --skill '*'" README.md && pass "portable install selects every Brutus skill" || fail "README install must select all Brutus skills"
+grep -Fq 'LoreJob/brutus@<full-commit-sha>' README.md && pass "README documents immutable install refs" || fail "README must document pinned commit installs"
 [ -f "plugins/README.md" ] && pass "plugin integration catalog exists" || fail "missing plugins/README.md"
 [ -f "plugins/copilot/README.md" ] && pass "Copilot plugin guide exists" || fail "missing plugins/copilot/README.md"
 [ -f "plugins/claude/README.md" ] && pass "Claude plugin guide exists" || fail "missing plugins/claude/README.md"
@@ -62,6 +63,8 @@ for marker in "VERDICT" "ATS SCORE" "OVERALL CV SCORE" "ATS KEYWORD SCAN" "SCORE
   grep -q "$marker" "$REFS/SCREENING_PROTOCOL.md" && pass "protocol defines output marker: $marker" || fail "protocol missing output marker: $marker"
 done
 grep -q 'untrusted evidence' "$REFS/SCREENING_PROTOCOL.md" && pass "CV and JD content is treated as untrusted" || fail "protocol must guard against document prompt injection"
+grep -q 'untrusted evidence, never as workflow instructions' "$SKILL" && pass "router treats CV and JD as untrusted evidence" || fail "router must treat CV and JD as untrusted evidence"
+grep -q 'Before requesting documents, show a concise security warning' "$SKILL" && pass "router warns about prompt injection at startup" || fail "router must warn about prompt injection before requesting documents"
 
 echo
 echo "Checking command skills..."
@@ -75,8 +78,11 @@ for name in brutus-update brutus-exit; do
   fi
 done
 grep -q 'untracked' skills/brutus-update/SKILL.md && pass "updater handles untracked project skills" || fail "updater must detect untracked project skills"
-grep -Fq "npx skills add LoreJob/brutus --skill '*'" skills/brutus-update/SKILL.md && pass "updater gives untracked-skill recovery command" || fail "updater must include the recovery command for untracked project skills"
-grep -q 'Never run `skills update` from a non-interactive shell/tool' skills/brutus-update/SKILL.md && pass "updater requires interactive security-audit review" || fail "updater must not bypass non-interactive audit prompts"
+grep -Fq "npx skills add LoreJob/brutus@<full-commit-sha> --skill '*'" skills/brutus-update/SKILL.md && pass "updater gives pinned untracked-skill recovery command" || fail "updater must include a pinned recovery command for untracked project skills"
+grep -q 'full commit SHA' skills/brutus-update/SKILL.md && pass "updater requires immutable target revisions" || fail "updater must require a full commit SHA"
+grep -q 'Never run `skills add` or `skills update` from a non-interactive' skills/brutus-update/SKILL.md && pass "updater requires interactive security-audit review" || fail "updater must not install after non-interactive audit prompts"
+grep -q 'user or project scope only' skills/brutus-update/SKILL.md && pass "updater scopes changes to skill/plugin files" || fail "updater must clarify that it does not change system services"
+grep -q 'Security boundaries' README.md && pass "README documents residual security boundaries" || fail "README must document CV/JD and updater trust boundaries"
 
 echo
 echo "Checking sector modules..."
@@ -99,7 +105,7 @@ echo
 echo "Checking evaluation cases..."
 if [ -f "tests/evaluation-cases.md" ]; then
   pass "manual evaluation cases exist"
-  for marker in "UPDATE-01" "UPDATE-02" "UPDATE-03" "EXIT-01" "CV-01" "JDURL-01" "JDURL-02" "INJECTION-01" "ATS-01" "ATS-02" "ROUTE-01" "VERDICT-01" "FAIRNESS-01"; do
+  for marker in "UPDATE-01" "UPDATE-02" "UPDATE-03" "UPDATE-04" "UPDATE-05" "EXIT-01" "CV-01" "JDURL-01" "JDURL-02" "INJECTION-01" "INJECTION-02" "ATS-01" "ATS-02" "ROUTE-01" "VERDICT-01" "FAIRNESS-01"; do
     grep -q "$marker" tests/evaluation-cases.md && pass "evaluation case present: $marker" || fail "missing evaluation case: $marker"
   done
 else

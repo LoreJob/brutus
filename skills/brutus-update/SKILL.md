@@ -24,18 +24,30 @@ never claim the update ran.
 - Identify the installed distribution, scope, current version/source, and
   target revision before updating. Show the user the target and any available
   diff or audit details; get explicit approval for that target.
-- Prefer immutable commit or release references when the client supports them.
-  If the source is a mutable branch and the manager cannot preview or pin the
-  resolved revision, do not update automatically.
+- Require a full commit SHA for every target. Branch names and tags can move;
+  never install or update from a mutable ref. Show the SHA and source before
+  asking approval.
+- Resolve a branch target through the client's normal GitHub access. In a
+  terminal, `gh api repos/LoreJob/brutus/commits/main --jq .sha` returns the
+  current `main` commit; verify the full SHA and show it to the user. A SHA
+  identifies content but does not, by itself, establish that the source owner
+  is trusted.
+- If the manager cannot target that exact SHA or show a reviewable diff, do not
+  run its update command. Explain the limitation and let the user choose
+  whether to proceed manually.
 - Stop before installing if Snyk, Socket, or another security audit reports a
   finding. Show the finding and its review link; do not accept it on the user's
   behalf or continue because a shell is non-interactive.
 - The Skills CLI installs after audit warnings when run with `--yes` or without
-  a TTY. Never run `skills update` from a non-interactive shell/tool. Give the
-  user the command to run in an interactive terminal so they can review and
-  confirm the audit themselves.
+  a TTY. Never run `skills add` or `skills update` from a non-interactive
+  shell/tool. Give the user the command to run in an interactive terminal so
+  they can review and confirm the audit themselves.
 - Never pass `--yes`, `--bypass-audit`, `DO_NOT_TRACK`, or
   `DISABLE_TELEMETRY` to suppress the audit or confirmation.
+
+All supported update commands target Brutus skill/plugin files in the selected
+user or project scope only. They do not update operating-system services or
+packages.
 
 ### Skills CLI installation
 
@@ -47,34 +59,41 @@ scope command, using both if Brutus is installed in both scopes:
 npx skills list
 npx skills list -g
 npx skills check
-npx skills update brutus brutus-update brutus-exit --source LoreJob/brutus --project
-npx skills update brutus brutus-update brutus-exit --source LoreJob/brutus --global
 ```
 
 `skills list` marks installs without a `skills-lock.json` source record as
-`untracked`; `skills check` is read-only. Do not update, remove, or overwrite
-untracked project copies. If any Brutus project copy is untracked, the final
-response must name each copy, say it was left untouched, explain that the
-consuming project must track it, and include the adoption command below—even
-when the global install is already up to date. Never end with only "no update
-applied" or "already up to date" while an untracked project copy remains.
+`untracked`; `skills check` is read-only and can exit `1` for updates or local
+changes in any source. Inspect its output: report Brutus status separately
+from unrelated skill updates, and never update unrelated skills.
 
-To adopt an untracked copy, back up and inspect the existing folders, then run
-this interactively from that project and review any replacement prompt:
+Do not update, remove, or overwrite untracked project copies. If any Brutus
+project copy is untracked, the final response must name each copy, say it was
+left untouched, explain that the consuming project must track it, and provide
+the pinned adoption command—even when the global install is already up to
+date. Never end with only "no update applied" or "already up to date" while an
+untracked project copy remains.
+
+To adopt or update a tracked Skills CLI installation, first resolve and show
+the full commit SHA for `LoreJob/brutus`. Ask the user to back up and inspect
+existing folders, then provide this command with `<full-commit-sha>` replaced
+by the reviewed SHA:
 
 ```bash
-npx skills add LoreJob/brutus --skill '*'
+npx skills add LoreJob/brutus@<full-commit-sha> --skill '*'
 ```
 
-Select the intended agent. This records the source in the consuming project's
-`skills-lock.json`; commit that lockfile there. If the CLI still reports
-`untracked` or shows changes needing review, stop and ask the user. Never
-update unrelated skills.
+Add `--global` only for a global installation. Run the command interactively,
+select the intended agent, review the audit and replacement prompt, and verify
+the source record in `skills-lock.json`. Commit that lockfile in the consuming
+project. If the source SHA, audit, replacement, or resulting lockfile needs
+review, stop and ask the user. Because a pinned source may not advance
+automatically, resolve and approve a new SHA on each future update.
 
 ### Copilot CLI plugin installation
 
 If Brutus is installed as the Copilot plugin from this repository's
-marketplace, run:
+marketplace, inspect its source ref first. Do not run the mutable marketplace
+update command unless the target resolves to the reviewed full commit SHA:
 
 ```bash
 copilot plugin update brutus@brutus
@@ -83,7 +102,8 @@ copilot plugin update brutus@brutus
 ### Claude Code plugin installation
 
 If Brutus is installed as the Claude Code plugin from this repository's
-marketplace, run:
+marketplace, inspect its source ref first. Do not run the mutable marketplace
+update command unless the target resolves to the reviewed full commit SHA:
 
 ```bash
 claude plugin update brutus@brutus
@@ -92,7 +112,8 @@ claude plugin update brutus@brutus
 ### Codex plugin installation
 
 If Brutus is installed from this repository's Codex marketplace, refresh the
-marketplace and its plugin files with:
+marketplace and its plugin files only when its source is pinned to the reviewed
+full commit SHA:
 
 ```bash
 codex plugin marketplace upgrade brutus

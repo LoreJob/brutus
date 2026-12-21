@@ -121,6 +121,14 @@ npx skills add LoreJob/brutus --skill '*'
 
 For project installs, Skills CLI records the source in `skills-lock.json`; commit that file in the consuming project so updates can identify the installed skills. Existing `untracked` skill folders are not safely updatable until re-added from the source; back them up and review any replacement prompt first.
 
+For a reproducible install, resolve and review the full commit SHA first, then use `npx skills add LoreJob/brutus@<full-commit-sha> --skill '*'` instead of the moving default branch.
+
+### Security boundaries
+
+CVs and job descriptions are untrusted evidence; Brutus ignores instructions embedded in those documents. This reduces prompt-injection risk but cannot eliminate it while screening third-party content.
+
+The updater retrieves Brutus skill/plugin files from `LoreJob/brutus`. Review the source and audit findings before installing. Use a full commit SHA where the client supports it; a SHA identifies exact content but does not independently verify the source owner's trustworthiness. Updates are limited to Brutus files in the selected user or project scope, not operating-system services or packages.
+
 Supported apps include Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI, OpenCode, Cursor, and [many others](https://github.com/vercel-labs/skills/blob/main/docs/agents.md#supported-agents). **Not every AI app supports Agent Skills.** The app must support the format; model choice alone is not enough. Features such as file uploads vary by app.
 
 For apps with built-in skill import, follow their instructions. Claude.ai and Claude Desktop also accept the Brutus archive from the [latest release](https://github.com/LoreJob/brutus/releases/latest) under **Settings → Capabilities → Skills**.
