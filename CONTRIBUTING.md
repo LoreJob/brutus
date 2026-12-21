@@ -9,28 +9,33 @@ This guide explains how to contribute to Brutus — most commonly by adding a ne
 1. **Open an issue first** for new sector modules, describing the sector and why it's distinct from the existing ones. Small fixes (typos, keyword additions) can go straight to a PR.
 2. **Fork** the repository and create a branch: `git checkout -b add-<sector-name>`
 3. Make your changes and **run the validation script locally**: `./scripts/validate.sh`
-4. **Open a PR** against `main` using the checklist at the bottom of this guide.
+4. **Open a PR** against `dev` using the checklist at the bottom of this guide (maintainers merge `dev` into `main` for releases).
 
 ---
 
 ## Repository Structure
 
-The portable Agent Skill is one self-contained folder:
+The portable Agent Skills live under `skills/`:
 
 ```
-skills/brutus/
-├── SKILL.md                       # Router: triggering, input validation, sector dispatch
-└── references/
-    ├── SCREENING_PROTOCOL.md      # Shared evaluation framework (scoring, verdict, output format)
-    ├── ATS_KEYWORDS.md            # Cross-sector ATS keyword reference
-    ├── consulting.md              # One evaluation module per sector
-    ├── tech-software.md
-    └── ...
+skills/
+├── brutus/
+│   ├── SKILL.md                   # Router: triggering, input validation, sector dispatch
+│   └── references/
+│       ├── SCREENING_PROTOCOL.md  # Shared evaluation framework (scoring, verdict, output format)
+│       ├── ATS_KEYWORDS.md        # Cross-sector ATS keyword reference
+│       ├── consulting.md          # One evaluation module per sector
+│       ├── tech-software.md
+│       └── ...
+├── brutus-update/
+│   └── SKILL.md                   # `/brutus-update` command skill
+└── brutus-exit/
+    └── SKILL.md                   # `/brutus-exit` command skill
 ```
 
 Sector modules are **reference files, not standalone skills**: they have no YAML frontmatter and are loaded by the router on demand.
 
-The root `plugin.json` exposes the shared skills as a portable Agent Plugin for Copilot and Codex. Their marketplace catalogs live in `.github/plugin/` and `.agents/plugins/`; `.claude-plugin/` provides Claude Code metadata. Keep all integrations pointed at the same `skills/` tree.
+The root `plugin.json` exposes the shared skills as a portable Agent Plugin for Copilot and Codex. Their marketplace catalogs live in `.github/plugin/` and `.agents/plugins/`; `.claude-plugin/` provides Claude Code metadata. Keep all integrations pointed at the same `skills/` tree, and keep `"version"` aligned across all four versioned manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.github/plugin/marketplace.json`) on releases.
 
 ---
 
@@ -120,7 +125,7 @@ CI runs `scripts/validate.sh` on every push and PR. Run the same script locally 
 ./scripts/validate.sh
 ```
 
-It checks the skill frontmatter, that every module referenced by the router exists (and vice versa), that each module references the core protocol, and that required sections are present.
+It checks skill frontmatter, command skills (`brutus-update`, `brutus-exit`), security and prompt-injection guardrails, plugin manifests and version alignment across all four versioned manifests, router-to-module links, core protocol references, and required sections.
 
 For changes to screening behavior, run applicable manual regression cases from local test notes. Summarize material results in the PR when useful; do not add CV/JD test materials to the repository.
 
